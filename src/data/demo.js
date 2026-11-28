@@ -1,0 +1,6 @@
+export const student={name:'Alya Nurfadila',className:'XII IPA 1',school:'SMA Nusantara',nisn:'0064512789',email:'alya@example.com',interests:['Teknologi','Matematika'],activities:['Coding Club','KIR'],career:'Data Analyst'};
+export const subjects=['Matematika','Bahasa Indonesia','Bahasa Inggris','Fisika','Kimia','Biologi','Informatika'];
+export const initialGrades={Matematika:[84,86,87,90,92],'Bahasa Indonesia':[83,84,86,87,88],'Bahasa Inggris':[83,85,86,87,88],Fisika:[80,82,84,86,89],Kimia:[81,82,84,85,86],Biologi:[84,85,86,86,88],Informatika:[88,90,91,93,95]};
+export const majors=[{name:'Teknologi Informasi',score:92},{name:'Sistem Informasi',score:88},{name:'Teknik Industri',score:84}];
+export const universities=[{name:'Universitas Indonesia',major:'Ilmu Komputer',location:'Depok',route:'SNBP/SNBT',score:90},{name:'Institut Teknologi Bandung',major:'Teknik Informatika',location:'Bandung',route:'SNBP/SNBT',score:88},{name:'Universitas Gadjah Mada',major:'Teknologi Informasi',location:'Yogyakarta',route:'SNBP/SNBT',score:86}];
+export const students=[{name:'Alya Nurfadila',nisn:'0064512789',className:'XII IPA 1',status:'Lengkap'},{name:'Raka Aditya',nisn:'0064512790',className:'XII IPA 2',status:'Belum Lengkap'},{name:'Nadia Fitria',nisn:'0064512791',className:'XII IPA 1',status:'Lengkap'}];
