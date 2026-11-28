@@ -1,7 +1,24 @@
+# Node / build
 node_modules/
 dist/
+.vite/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Kredensial dan konfigurasi lokal
 .env
 .env.*
 !.env.example
+# File sementara
 .DS_Store
-*.log
+.idea/
+# Data dan hasil model lokal (jangan unggah data pribadi)
+ml/datasets/*
+!ml/datasets/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+*.pkl
+*.joblib
