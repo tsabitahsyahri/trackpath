@@ -1,11 +1,8 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import RegistrationFlow from "./components/RegistrationFlow";
 import Shell from "./components/layout/Shell";
 import { Icon, Logo } from "./components/ui/Shared";
 import CardHead from "./components/ui/CardHead";
-import StatCard from "./components/ui/StatCard";
-import Progress from "./components/ui/Progress";
-import LineChart from "./components/ui/LineChart";
 import type { Role, AppPage } from "./types/navigation";
 import type { Activity } from "./types/student";
 import Dashboard from "./pages/student/Dashboard";
@@ -15,6 +12,11 @@ import MajorPrediction from "./pages/student/MajorPrediction";
 import University from "./pages/student/University";
 import Career from "./pages/student/Career";
 import Skills from "./pages/student/Skills";
+import CounselorDashboard from "./pages/counselor/CounselorDashboard";
+import StudentMonitoring from "./pages/counselor/StudentMonitoring";
+import CounselorProfile from "./pages/counselor/CounselorProfile";
+import CounselorStudentDetail from "./pages/counselor/CounselorStudentDetail";
+import ProgramDetail from "./pages/counselor/ProgramDetail";
 
 type AuthPage =
   | "landing"
@@ -164,14 +166,14 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
               <span>UI</span>
               <div>
                 <strong>Universitas Indonesia</strong>
-                <small>Depok · Kecocokan 90%</small>
+                <small>Depok Â· Kecocokan 90%</small>
               </div>
             </div>
             <div className="preview-campus">
               <span>ITB</span>
               <div>
                 <strong>Institut Teknologi Bandung</strong>
-                <small>Bandung · Kecocokan 88%</small>
+                <small>Bandung Â· Kecocokan 88%</small>
               </div>
             </div>
           </article>
@@ -368,7 +370,7 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
           <button>Kebijakan Privasi</button>
           <button>Ketentuan Penggunaan</button>
         </div>
-        <span>© 2025 TrackPath. Prototipe demonstrasi.</span>
+        <span>Â© 2025 TrackPath. Prototipe demonstrasi.</span>
       </footer>
     </main>
   );
@@ -579,7 +581,7 @@ function AuthLayout({
           )}
         </div>
         <div className="auth-footer">
-          © 2025 TrackPath · Platform Pendukung Keputusan Pendidikan
+          Â© 2025 TrackPath Â· Platform Pendukung Keputusan Pendidikan
         </div>
       </div>
 
@@ -605,7 +607,7 @@ function AuthLayout({
               className="back-link"
               onClick={() => setPage("landing")}
             >
-              ← Kembali ke Beranda
+              â† Kembali ke Beranda
             </button>
 
             <h2>Masuk ke TrackPath</h2>
@@ -677,7 +679,7 @@ function AuthLayout({
           ) : (
             <>
               <button type="button" className="back-link" onClick={() => setPage("landing")}>
-                ← Kembali ke Beranda
+                â† Kembali ke Beranda
               </button>
               <span className="mini-pill">
                 {studentRegistration ? "PENDAFTARAN SISWA" : "VERIFIKASI GURU BK"}
@@ -759,7 +761,7 @@ function AuthLayout({
                 <span className="account-avatar student">AN</span>
                 <span>
                   <strong>Alya Nurfadila</strong>
-                  <small>alya.siswa@demo.trackpath.id · Siswa</small>
+                  <small>alya.siswa@demo.trackpath.id Â· Siswa</small>
                 </span>
                 <Icon name="chevron" size={17} />
               </button>
@@ -767,7 +769,7 @@ function AuthLayout({
                 <span className="account-avatar counselor">RS</span>
                 <span>
                   <strong>Rina Setiawati</strong>
-                  <small>rina.guru@demo.trackpath.id · Guru BK disetujui</small>
+                  <small>rina.guru@demo.trackpath.id Â· Guru BK disetujui</small>
                 </span>
                 <Icon name="chevron" size={17} />
               </button>
@@ -775,7 +777,7 @@ function AuthLayout({
                 <span className="account-avatar pending">DP</span>
                 <span>
                   <strong>Dewi Puspita</strong>
-                  <small>dewi.pending@demo.trackpath.id · Menunggu verifikasi</small>
+                  <small>dewi.pending@demo.trackpath.id Â· Menunggu verifikasi</small>
                 </span>
                 <Icon name="chevron" size={17} />
               </button>
@@ -849,7 +851,7 @@ const universities = [
     city: "Depok, Jawa Barat",
     major: "Teknologi Informasi",
     score: 90,
-    path: "SNBT · Mandiri",
+    path: "SNBT Â· Mandiri",
     color: "yellow",
     alumni: "18 alumni sekolah pada bidang teknologi",
   },
@@ -859,7 +861,7 @@ const universities = [
     city: "Bandung, Jawa Barat",
     major: "Sistem dan Teknologi Informasi",
     score: 88,
-    path: "SNBP · SNBT",
+    path: "SNBP Â· SNBT",
     color: "blue",
     alumni: "12 alumni sekolah pada rumpun STEI",
   },
@@ -869,7 +871,7 @@ const universities = [
     city: "Sleman, Yogyakarta",
     major: "Teknologi Informasi",
     score: 86,
-    path: "SNBT · UM UGM",
+    path: "SNBT Â· UM UGM",
     color: "purple",
     alumni: "15 alumni sekolah pada bidang terkait",
   },
@@ -879,676 +881,11 @@ const universities = [
     city: "Surabaya, Jawa Timur",
     major: "Teknologi Informasi",
     score: 84,
-    path: "SNBP · SNBT",
+    path: "SNBP Â· SNBT",
     color: "mint",
     alumni: "9 alumni sekolah pada bidang teknologi",
   },
 ];
-
-const students = [
-  ["Alya Nurfadila", "XII IPA 1", "87,4", "Teknologi Informasi", "92%", "Lengkap"],
-  ["Bagas Ramadhan", "XII IPA 2", "85,8", "Teknik Mesin", "89%", "Lengkap"],
-  ["Citra Maharani", "XII IPA 1", "88,1", "Kedokteran", "87%", "Lengkap"],
-  ["Dimas Pratama", "XII IPS 1", "83,6", "Manajemen", "86%", "Perlu ditinjau"],
-  ["Farah Azzahra", "XII IPA 3", "86,9", "Arsitektur", "84%", "Lengkap"],
-];
-
-function CounselorDashboard({ navigate }: { navigate: (page: AppPage) => void }) {
-  const [query, setQuery] = useState("");
-  const [grade, setGrade] = useState("Semua Kelas");
-  const [student, setStudent] = useState<string[] | null>(null);
-  const filtered = useMemo(
-    () =>
-      students.filter(
-        (s) =>
-          (grade === "Semua Kelas" || s[1] === grade) &&
-          s[0].toLowerCase().includes(query.toLowerCase()),
-      ),
-    [query, grade],
-  );
-  return (
-    <>
-      <section className="counselor-welcome">
-        <div>
-          <span className="eyebrow">RINGKASAN SEKOLAH</span>
-          <h1>Selamat datang, Ibu Rina</h1>
-          <p>Pantau kesiapan akademik dan bantu siswa mengambil keputusan yang lebih terarah.</p>
-        </div>
-        <div className="counselor-welcome-actions">
-          <button className="btn secondary">Unduh Laporan Kelas</button>
-          <button className="btn primary" onClick={() => navigate("monitoring")}>
-            Monitoring Siswa <Icon name="arrow" size={17} />
-          </button>
-        </div>
-      </section>
-      <div className="stat-grid counselor-stats">
-        <StatCard
-          icon="user"
-          color="purple"
-          label="Total Siswa"
-          value="128"
-          detail="6 kelas terpantau"
-        />
-        <StatCard
-          icon="book"
-          color="mint"
-          label="Data Lengkap"
-          value="104"
-          detail="81% dari total siswa"
-        />
-        <StatCard
-          icon="spark"
-          color="peach"
-          label="Sudah Dianalisis"
-          value="96"
-          detail="8 analisis minggu ini"
-        />
-        <StatCard
-          icon="info"
-          color="yellow"
-          label="Perlu Pendampingan"
-          value="12"
-          detail="Prioritas tindak lanjut"
-        />
-      </div>
-      <div className="counselor-overview">
-        <section className="card distribution">
-          <CardHead
-            title="Distribusi Bidang Rekomendasi"
-            subtitle="Minat akademik siswa kelas XII"
-          />
-          <div className="donut-wrap">
-            <div className="donut">
-              <span>
-                <strong>96</strong>Siswa
-              </span>
-            </div>
-            <div className="legend-list">
-              {[
-                ["Teknologi & Komputer", "32%"],
-                ["Sains & Kesehatan", "26%"],
-                ["Bisnis & Ekonomi", "22%"],
-                ["Seni & Desain", "12%"],
-                ["Lainnya", "8%"],
-              ].map((x, i) => (
-                <div key={x[0]}>
-                  <i className={`l${i}`} />
-                  <span>{x[0]}</span>
-                  <b>{x[1]}</b>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section className="card counselor-alerts">
-          <CardHead title="Perlu Perhatian" subtitle="Siswa yang membutuhkan tindak lanjut" />
-          {[
-            ["DK", "Dimas Kurniawan", "Data akademik belum lengkap"],
-            ["NP", "Nadia Putri", "Pilihan jurusan belum ditinjau"],
-            ["RF", "Rizky Fauzan", "Skill gap prioritas tinggi"],
-          ].map((x, i) => (
-            <div className="alert-row" key={x[1]}>
-              <div className={`alert-avatar a${i}`}>{x[0]}</div>
-              <div>
-                <strong>{x[1]}</strong>
-                <span>{x[2]}</span>
-              </div>
-              <button>
-                <Icon name="chevron" size={17} />
-              </button>
-            </div>
-          ))}
-        </section>
-      </div>
-      <div className="counselor-activity-grid">
-        <section className="card completion-summary-card">
-          <CardHead title="Kelengkapan Data Akademik" subtitle="Ringkasan seluruh kelas XII" />
-          {[
-            ["Lengkap", 81, "mint"],
-            ["Sedang dilengkapi", 13, "yellow"],
-            ["Belum mulai", 6, "peach"],
-          ].map((item) => (
-            <Progress
-              key={item[0]}
-              label={item[0] as string}
-              value={item[1] as number}
-              color={item[2] as string}
-            />
-          ))}
-        </section>
-        <section className="card recent-activity-card">
-          <CardHead title="Aktivitas Siswa Terbaru" subtitle="Pembaruan 7 hari terakhir" />
-          {[
-            ["Alya Nurfadila", "Memperbarui nilai Semester 5", "10 menit lalu"],
-            ["Bagas Ramadhan", "Melihat rekomendasi universitas", "1 jam lalu"],
-            ["Citra Maharani", "Melengkapi target karier", "Kemarin"],
-          ].map((activity, index) => (
-            <div className="recent-activity-row" key={activity[0]}>
-              <span className={`student-avatar av${index}`}>
-                {activity[0]
-                  .split(" ")
-                  .map((name) => name[0])
-                  .join("")
-                  .slice(0, 2)}
-              </span>
-              <div>
-                <strong>{activity[0]}</strong>
-                <span>{activity[1]}</span>
-              </div>
-              <small>{activity[2]}</small>
-            </div>
-          ))}
-        </section>
-      </div>
-      <section className="card students-card">
-        <div className="student-table-head">
-          <CardHead
-            title="Daftar & Monitoring Siswa"
-            subtitle={`${filtered.length} siswa ditampilkan`}
-          />
-          <div>
-            <div className="search-large">
-              <Icon name="search" size={18} />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari nama siswa..."
-              />
-            </div>
-            <select value={grade} onChange={(e) => setGrade(e.target.value)}>
-              <option>Semua Kelas</option>
-              <option>XII IPA 1</option>
-              <option>XII IPA 2</option>
-              <option>XII IPS 1</option>
-            </select>
-          </div>
-        </div>
-        <div className="table-scroll">
-          <table className="student-table">
-            <thead>
-              <tr>
-                <th>Nama Siswa</th>
-                <th>Kelas</th>
-                <th>Rata-rata</th>
-                <th>Rekomendasi Utama</th>
-                <th>Kecocokan</th>
-                <th>Status</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((s, i) => (
-                <tr key={s[0]}>
-                  <td>
-                    <div className={`student-avatar av${i}`}>
-                      {s[0]
-                        .split(" ")
-                        .map((x) => x[0])
-                        .join("")
-                        .slice(0, 2)}
-                    </div>
-                    <strong>{s[0]}</strong>
-                  </td>
-                  <td>{s[1]}</td>
-                  <td>
-                    <strong>{s[2]}</strong>
-                  </td>
-                  <td>{s[3]}</td>
-                  <td>
-                    <span className="score-badge">{s[4]}</span>
-                  </td>
-                  <td>
-                    <span className={`table-status ${s[5] === "Lengkap" ? "complete" : "review"}`}>
-                      <i />
-                      {s[5]}
-                    </span>
-                  </td>
-                  <td>
-                    <button className="icon-btn" onClick={() => navigate("student-detail")}>
-                      <Icon name="chevron" size={17} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <div className="disclaimer">
-        <Icon name="info" size={18} />
-        <span>
-          Seluruh hasil analisis pada prototipe ini menggunakan <strong>data demonstrasi</strong>{" "}
-          untuk mendukung proses pendampingan.
-        </span>
-      </div>
-      {student && (
-        <div className="modal-backdrop" onClick={() => setStudent(null)}>
-          <div className="modal card" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setStudent(null)}>
-              <Icon name="close" />
-            </button>
-            <div className="student-detail-avatar">
-              {student[0]
-                .split(" ")
-                .map((x) => x[0])
-                .join("")
-                .slice(0, 2)}
-            </div>
-            <span className="eyebrow">RINGKASAN SISWA</span>
-            <h2>{student[0]}</h2>
-            <p>{student[1]} · SMAN 8 Jakarta</p>
-            <div className="modal-stats">
-              <div>
-                <strong>{student[2]}</strong>
-                <span>Rata-rata nilai</span>
-              </div>
-              <div>
-                <strong>{student[4]}</strong>
-                <span>Kecocokan jurusan</span>
-              </div>
-            </div>
-            <h3>Rekomendasi utama</h3>
-            <p>
-              {student[3]} dengan status data <strong>{student[5].toLowerCase()}</strong>.
-            </p>
-            <button className="btn primary wide" onClick={() => setStudent(null)}>
-              Tutup Ringkasan
-            </button>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-const monitoringStudents = [
-  {
-    name: "Alya Nurfadila",
-    nisn: "0086241973",
-    className: "XII IPA 1",
-    profile: "Lengkap",
-    grades: "Lengkap",
-    analysis: "Sudah dianalisis",
-    average: "87,4",
-  },
-  {
-    name: "Bagas Ramadhan",
-    nisn: "0087364218",
-    className: "XII IPA 2",
-    profile: "Lengkap",
-    grades: "Lengkap",
-    analysis: "Sudah dianalisis",
-    average: "85,8",
-  },
-  {
-    name: "Citra Maharani",
-    nisn: "0088475129",
-    className: "XII IPA 1",
-    profile: "Lengkap",
-    grades: "Lengkap",
-    analysis: "Sudah dianalisis",
-    average: "88,1",
-  },
-  {
-    name: "Dimas Pratama",
-    nisn: "0089586230",
-    className: "XII IPS 1",
-    profile: "Belum lengkap",
-    grades: "Perlu dilengkapi",
-    analysis: "Belum dianalisis",
-    average: "83,6",
-  },
-  {
-    name: "Farah Azzahra",
-    nisn: "0081697341",
-    className: "XII IPA 3",
-    profile: "Lengkap",
-    grades: "Lengkap",
-    analysis: "Sudah dianalisis",
-    average: "86,9",
-  },
-  {
-    name: "Nadia Putri",
-    nisn: "0082708452",
-    className: "XII IPS 1",
-    profile: "Belum lengkap",
-    grades: "Lengkap",
-    analysis: "Perlu ditinjau",
-    average: "84,2",
-  },
-];
-
-function StudentMonitoring({ navigate }: { navigate: (page: AppPage) => void }) {
-  const [query, setQuery] = useState("");
-  const [classFilter, setClassFilter] = useState("Semua Kelas");
-  const [completion, setCompletion] = useState("Semua Status Data");
-  const [analysis, setAnalysis] = useState("Semua Status Analisis");
-  const [sort, setSort] = useState("Nama A–Z");
-  const filtered = monitoringStudents
-    .filter(
-      (student) =>
-        (student.name.toLowerCase().includes(query.toLowerCase()) ||
-          student.nisn.includes(query)) &&
-        (classFilter === "Semua Kelas" || student.className === classFilter) &&
-        (completion === "Semua Status Data" || student.grades === completion) &&
-        (analysis === "Semua Status Analisis" || student.analysis === analysis),
-    )
-    .sort((a, b) =>
-      sort === "Nilai Tertinggi"
-        ? Number(b.average.replace(",", ".")) - Number(a.average.replace(",", "."))
-        : a.name.localeCompare(b.name),
-    );
-
-  return (
-    <>
-      <section className="monitoring-hero card">
-        <div>
-          <span className="eyebrow">PENDAMPINGAN SISWA</span>
-          <h1>Monitoring Siswa</h1>
-          <p>Cari, filter, dan tinjau kesiapan data siswa dalam lingkup SMAN 8 Jakarta.</p>
-        </div>
-        <div className="monitoring-hero-stat">
-          <strong>128</strong>
-          <span>Siswa terpantau</span>
-        </div>
-      </section>
-      <section className="card monitoring-filters">
-        <div className="search-large">
-          <Icon name="search" size={18} />
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cari nama atau NISN..."
-          />
-        </div>
-        <select value={classFilter} onChange={(event) => setClassFilter(event.target.value)}>
-          <option>Semua Kelas</option>
-          <option>XII IPA 1</option>
-          <option>XII IPA 2</option>
-          <option>XII IPA 3</option>
-          <option>XII IPS 1</option>
-        </select>
-        <select value={completion} onChange={(event) => setCompletion(event.target.value)}>
-          <option>Semua Status Data</option>
-          <option>Lengkap</option>
-          <option>Perlu dilengkapi</option>
-        </select>
-        <select value={analysis} onChange={(event) => setAnalysis(event.target.value)}>
-          <option>Semua Status Analisis</option>
-          <option>Sudah dianalisis</option>
-          <option>Belum dianalisis</option>
-          <option>Perlu ditinjau</option>
-        </select>
-        <select value={sort} onChange={(event) => setSort(event.target.value)}>
-          <option>Nama A–Z</option>
-          <option>Nilai Tertinggi</option>
-        </select>
-      </section>
-      <section className="card monitoring-table-card">
-        <CardHead
-          title="Daftar Siswa"
-          subtitle={`${filtered.length} dari ${monitoringStudents.length} data demo ditampilkan`}
-        />
-        <div className="table-scroll">
-          <table className="monitoring-table">
-            <thead>
-              <tr>
-                <th>Nama Siswa</th>
-                <th>NISN</th>
-                <th>Kelas</th>
-                <th>Status Profil</th>
-                <th>Status Nilai Akademik</th>
-                <th>Status Analisis</th>
-                <th>Rata-rata</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((student, index) => (
-                <tr key={student.nisn}>
-                  <td>
-                    <span className={`student-avatar av${index % 5}`}>
-                      {student.name
-                        .split(" ")
-                        .map((name) => name[0])
-                        .join("")
-                        .slice(0, 2)}
-                    </span>
-                    <strong>{student.name}</strong>
-                  </td>
-                  <td>{student.nisn}</td>
-                  <td>{student.className}</td>
-                  <td>
-                    <StatusBadge label={student.profile} />
-                  </td>
-                  <td>
-                    <StatusBadge label={student.grades} />
-                  </td>
-                  <td>
-                    <StatusBadge label={student.analysis} />
-                  </td>
-                  <td>
-                    <strong>{student.average}</strong>
-                  </td>
-                  <td>
-                    <button className="detail-link" onClick={() => navigate("student-detail")}>
-                      Lihat Detail <Icon name="chevron" size={15} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="table-pagination">
-          <span>Menampilkan 1–{filtered.length} dari 128 siswa</span>
-          <div>
-            <button disabled>←</button>
-            <button className="active">1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>→</button>
-          </div>
-        </div>
-      </section>
-      <div className="scope-note">
-        <Icon name="shield" size={18} />
-        Prototipe menampilkan lingkup satu sekolah. Pada sistem produksi, akses wajib dibatasi dan
-        ditegakkan oleh otorisasi backend.
-      </div>
-    </>
-  );
-}
-
-function StatusBadge({ label }: { label: string }) {
-  const state =
-    label === "Lengkap" || label === "Sudah dianalisis"
-      ? "complete"
-      : label.includes("Belum") || label.includes("Perlu")
-        ? "review"
-        : "neutral";
-  return <span className={`monitor-status ${state}`}>{label}</span>;
-}
-
-function CounselorStudentDetail({
-  navigate,
-  grades,
-  activities,
-  notes,
-  setNotes,
-  needsRecalculation,
-}: {
-  navigate: (page: AppPage) => void;
-  grades: number[][];
-  activities: Activity[];
-  notes: string[];
-  setNotes: (notes: string[]) => void;
-  needsRecalculation: boolean;
-}) {
-  const [note, setNote] = useState("");
-  const averages = grades.map((row) => row.reduce((sum, value) => sum + value, 0) / row.length);
-  const overall = averages.reduce((sum, value) => sum + value, 0) / averages.length;
-  const attentionSubjects = subjects.filter((_, index) => averages[index] < 86);
-
-  return (
-    <>
-      <section className="student-detail-header card">
-        <div className="student-detail-identity">
-          <div className="student-detail-avatar">AN</div>
-          <div>
-            <span className="eyebrow">PROFIL SISWA</span>
-            <h1>Alya Nurfadila</h1>
-            <p>NISN 0086241973 · XII IPA 1 · SMAN 8 Jakarta</p>
-          </div>
-        </div>
-        <button className="btn primary" onClick={() => navigate("edit-academic")}>
-          <Icon name="edit" size={17} /> Perbarui Nilai
-        </button>
-      </section>
-      {needsRecalculation && (
-        <div className="recalculation-alert">
-          <Icon name="info" size={18} />
-          Nilai telah diperbarui. Prediksi dan rekomendasi perlu dianalisis ulang.
-        </div>
-      )}
-      <div className="student-detail-grid">
-        <section className="card detail-academic-card">
-          <CardHead title="Ringkasan Akademik" subtitle="Tren Semester 1–5" />
-          <div className="detail-academic-summary">
-            <div>
-              <strong>{overall.toFixed(1)}</strong>
-              <span>Rata-rata keseluruhan</span>
-            </div>
-            <div>
-              <strong>+3,2%</strong>
-              <span>Tren lima semester</span>
-            </div>
-            <div>
-              <strong>{attentionSubjects.length}</strong>
-              <span>Mapel perlu perhatian</span>
-            </div>
-          </div>
-          <LineChart />
-          <div className="attention-subjects">
-            <span>Perlu perhatian:</span>
-            {attentionSubjects.map((subject) => (
-              <b key={subject}>{subject}</b>
-            ))}
-          </div>
-        </section>
-        <section className="card detail-activity-card">
-          <CardHead title="Kegiatan Ekstrakurikuler" subtitle="Data dari profil siswa" />
-          {activities.map((activity) => (
-            <div className="detail-activity-row" key={activity.id}>
-              <span className="activity-entry-icon">
-                <Icon name="spark" size={17} />
-              </span>
-              <div>
-                <strong>{activity.name}</strong>
-                <span>
-                  {activity.role} · {activity.period}
-                </span>
-                <small>{activity.description}</small>
-              </div>
-            </div>
-          ))}
-          <div className="achievement-summary">
-            <Icon name="spark" size={18} />
-            <div>
-              <strong>Finalis Lomba Robotik Nasional</strong>
-              <span>Prestasi 2024</span>
-            </div>
-          </div>
-        </section>
-        <section className="card detail-major-card">
-          <CardHead title="Prediksi Program Studi" subtitle="Data simulasi rekomendasi" />
-          {majors.map((major, index) => (
-            <div className="detail-recommendation-row" key={major.name}>
-              <span>0{index + 1}</span>
-              <div>
-                <strong>{major.name}</strong>
-                <small>{major.field}</small>
-              </div>
-              <b>{major.score}%</b>
-            </div>
-          ))}
-        </section>
-        <section className="card detail-university-card">
-          <CardHead title="Rekomendasi Universitas" subtitle="Pilihan teratas" />
-          {universities.slice(0, 3).map((university) => (
-            <div className="detail-recommendation-row" key={university.abbr}>
-              <span className={`uni-logo ${university.color}`}>{university.abbr}</span>
-              <div>
-                <strong>{university.name}</strong>
-                <small>
-                  {university.major} · {university.path}
-                </small>
-              </div>
-              <b>{university.score}%</b>
-            </div>
-          ))}
-        </section>
-        <section className="card detail-career-card">
-          <CardHead title="Perencanaan Karier" subtitle="Target dan prioritas pengembangan" />
-          <div className="career-detail-summary">
-            <span className="career-symbol">
-              <Icon name="chart" />
-            </span>
-            <div>
-              <span>TARGET KARIER</span>
-              <h3>Data Scientist</h3>
-              <p>Kesiapan simulasi self-assessment: 74%</p>
-            </div>
-          </div>
-          <div className="priority-skill-list">
-            <span>
-              <b>Machine Learning</b>
-              <i>Gap 30%</i>
-            </span>
-            <span>
-              <b>Python Programming</b>
-              <i>Gap 22%</i>
-            </span>
-          </div>
-        </section>
-        <section className="card counseling-notes-card">
-          <CardHead title="Catatan Bimbingan" subtitle="Khusus staf sekolah yang berwenang" />
-          <textarea
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            placeholder="Tulis hasil diskusi, tindak lanjut, atau rekomendasi pendampingan..."
-          />
-          <button
-            className="btn primary"
-            disabled={!note.trim()}
-            onClick={() => {
-              setNotes([note, ...notes]);
-              setNote("");
-            }}
-          >
-            Simpan Catatan
-          </button>
-          <div className="previous-notes">
-            <h4>Riwayat Catatan</h4>
-            {notes.map((savedNote, index) => (
-              <article key={`${savedNote}-${index}`}>
-                <div>
-                  <strong>Rina Setiawati</strong>
-                  <span>{index === 0 ? "Hari ini" : "5 Februari 2025"}</span>
-                </div>
-                <p>{savedNote}</p>
-              </article>
-            ))}
-          </div>
-          <p className="private-note">
-            <Icon name="shield" size={14} /> Pada sistem produksi, catatan ini bersifat privat dan
-            hanya dapat diakses staf sekolah terotorisasi.
-          </p>
-        </section>
-      </div>
-    </>
-  );
-}
 
 function CounselorAcademicEdit({
   navigate,
@@ -1573,7 +910,7 @@ function CounselorAcademicEdit({
           <div>
             <span className="eyebrow">KOREKSI DATA AKADEMIK</span>
             <h1>Alya Nurfadila</h1>
-            <p>NISN 0086241973 · XII IPA 1</p>
+            <p>NISN 0086241973 Â· XII IPA 1</p>
           </div>
         </div>
         <div className="authorized-badge">
@@ -1629,7 +966,7 @@ function CounselorAcademicEdit({
           <span className="alert-avatar">RS</span>
           <div>
             <strong>Rina Setiawati</strong>
-            <p>Memperbarui nilai Informatika Semester 4: 92 → 94</p>
+            <p>Memperbarui nilai Informatika Semester 4: 92 â†’ 94</p>
           </div>
           <time>10 Februari 2025, 09.42</time>
         </div>
@@ -1682,7 +1019,7 @@ export default function App() {
       name: "Klub Robotika",
       category: "Coding Club",
       role: "Ketua",
-      period: "2023–2025",
+      period: "2023â€“2025",
       description: "Mengembangkan proyek robot line follower dan membimbing anggota baru.",
     },
     {
@@ -1690,13 +1027,12 @@ export default function App() {
       name: "Karya Ilmiah Remaja",
       category: "KIR",
       role: "Anggota",
-      period: "2024–2025",
+      period: "2024â€“2025",
       description: "Riset sederhana tentang pemanfaatan data lingkungan sekolah.",
     },
   ]);
-  const [counselingNotes, setCounselingNotes] = useState([
-    "Diskusi awal menunjukkan minat kuat pada teknologi dan analisis data. Siswa disarankan mengeksplorasi proyek Python dasar.",
-  ]);
+  const [selectedStudentId, setSelectedStudentId] = useState(3);
+  const [selectedProgramName, setSelectedProgramName] = useState("Sistem Informasi");
   const [needsRecalculation, setNeedsRecalculation] = useState(false);
   const login = (r: Role) => {
     setRole(r);
@@ -1739,16 +1075,25 @@ export default function App() {
       {page === "university" && <University />}
       {page === "career" && <Career navigate={navigate} />}
       {page === "skills" && <Skills />}
-      {page === "counselor-dashboard" && <CounselorDashboard navigate={navigate} />}
-      {page === "monitoring" && <StudentMonitoring navigate={navigate} />}
+      {page === "counselor-dashboard" && (
+        <CounselorDashboard navigate={navigate} onSelectStudent={setSelectedStudentId} />
+      )}
+      {page === "monitoring" && (
+        <StudentMonitoring navigate={navigate} onSelectStudent={setSelectedStudentId} />
+      )}
+      {page === "counselor-profile" && <CounselorProfile />}
       {page === "student-detail" && (
         <CounselorStudentDetail
+          studentId={selectedStudentId}
           navigate={navigate}
-          grades={grades}
-          activities={activities}
-          notes={counselingNotes}
-          setNotes={setCounselingNotes}
-          needsRecalculation={needsRecalculation}
+          onSelectProgram={setSelectedProgramName}
+        />
+      )}
+      {page === "program-detail" && (
+        <ProgramDetail
+          studentId={selectedStudentId}
+          programName={selectedProgramName}
+          navigate={navigate}
         />
       )}
       {page === "edit-academic" && (

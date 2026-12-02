@@ -25,8 +25,9 @@ const counselorNav: {
     label: string;
     icon: string;
 }[] = [
-    { id: "counselor-dashboard", label: "Beranda", icon: "grid" },
-    { id: "monitoring", label: "Monitoring Siswa", icon: "user" },
+    { id: "counselor-dashboard", label: "Dashboard", icon: "grid" },
+    { id: "monitoring", label: "Direktori Siswa", icon: "user" },
+    { id: "counselor-profile", label: "Profil Saya", icon: "book" },
 ];
 
 type SidebarProps = {

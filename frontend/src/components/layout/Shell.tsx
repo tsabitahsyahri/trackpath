@@ -12,8 +12,10 @@ const pageTitles: Record<AppPage, string> = {
     career: "Target Karier",
     skills: "Analisis Skill Gap",
     "counselor-dashboard": "Dashboard Guru BK",
-    monitoring: "Monitoring Siswa",
+    monitoring: "Direktori Siswa",
+    "counselor-profile": "Profil Guru BK",
     "student-detail": "Detail Siswa",
+    "program-detail": "Detail Program Studi",
     "edit-academic": "Perbarui Nilai",
 };
 
@@ -101,7 +103,15 @@ export default function Shell({
                     AN
                 </button>
                 ) : (
-                <div className="top-avatar">RS</div>
+                <button
+                    type="button"
+                    className="top-avatar profile-trigger"
+                    onClick={() => navigate("counselor-profile")}
+                    aria-label="Buka Profil Guru BK"
+                    title="Profil Guru BK"
+                >
+                    RS
+                </button>
                 )}
             </div>
             </header>
