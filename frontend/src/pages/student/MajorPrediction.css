@@ -1,0 +1,341 @@
+/* Major predictions */
+
+.major-rank {
+  font: 800 18px "Plus Jakarta Sans";
+  color: #a49acb;
+}
+
+.result-hero {
+  text-align: center;
+  padding: 12px 0 26px;
+}
+
+.result-hero h1 {
+  font-size: 28px;
+  margin: 9px 0;
+}
+
+.result-hero p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.major-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+}
+
+.major-list {
+  display: grid;
+  gap: 12px;
+}
+
+.major-result {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.major-result:hover,
+.major-result.selected {
+  border-color: #a69bdf;
+  box-shadow: 0 10px 28px #8274c920;
+}
+
+.major-result.selected {
+  background: linear-gradient(100deg, #fff, #faf8ff);
+}
+
+.rank {
+  font: 800 18px "Plus Jakarta Sans";
+  color: #c0bac6;
+}
+
+.major-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.major-icon.purple {
+  background: #eae6fa;
+  color: #6759b3;
+}
+
+.major-icon.mint {
+  background: #e2f4ed;
+  color: #468a73;
+}
+
+.major-icon.peach {
+  background: #ffebe5;
+  color: #c17462;
+}
+
+.major-copy {
+  flex: 1;
+}
+
+.major-copy small {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #8c8692;
+}
+
+.major-copy h3 {
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+.major-copy p {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.match-bar {
+  height: 4px;
+  background: #efedf0;
+  border-radius: 4px;
+  margin-top: 11px;
+}
+
+.match-bar i {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  border-radius: 4px;
+}
+
+.match-score {
+  text-align: right;
+}
+
+.match-score strong,
+.match-score span {
+  display: block;
+}
+
+.match-score strong {
+  font: 800 22px "Plus Jakarta Sans";
+  color: #6659af;
+}
+
+.match-score span {
+  font-size: 8px;
+  color: #6a9b89;
+  margin-top: 4px;
+}
+
+.influence-card {
+  padding: 22px;
+  height: max-content;
+}
+
+.influence-card .progress-row {
+  margin-top: 20px;
+}
+
+.insight-box {
+  background: #fff5db;
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  color: #a07825;
+}
+
+.insight-box strong,
+.insight-box p {
+  display: block;
+}
+
+.insight-box p {
+  font-size: 9px;
+  line-height: 1.5;
+  color: #766d59;
+}
+
+.comparison-card {
+  padding: 22px;
+  margin-top: 18px;
+}
+
+.bar-chart {
+  height: 210px;
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  border-bottom: 1px solid #e6e2e7;
+  margin: 20px 25px 15px;
+}
+
+.bar-chart > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-chart > div > span {
+  font-size: 9px;
+  order: 2;
+  margin-bottom: -30px;
+}
+
+.bar-chart > div > div {
+  display: flex;
+  align-items: start;
+  gap: 7px;
+}
+
+.bar-chart i {
+  display: block;
+  width: 48px;
+  background: linear-gradient(#8e81d8, #d5cff5);
+  border-radius: 9px 9px 0 0;
+}
+
+.bar-chart b {
+  font-size: 9px;
+  color: #6559a8;
+}
+
+.uni-rank {
+  font: 800 16px "Plus Jakarta Sans";
+  color: #bbb5c1;
+}
+
+.major-result.selected {
+  border: 0 !important;
+  box-shadow:
+    0 16px 35px rgba(72, 55, 111, 0.14),
+    inset 0 0 0 2px rgba(124, 108, 242, 0.14);
+}
+
+.major-result {
+  box-shadow: 0 13px 28px rgba(54, 41, 84, 0.07);
+}
+
+.major-result:nth-child(1) {
+  background: linear-gradient(110deg, #dcd4ff 0 18%, #fff 58%);
+}
+
+.major-result:nth-child(2) {
+  background: linear-gradient(110deg, #cff5e6 0 18%, #fff 58%);
+}
+
+.major-result:nth-child(3) {
+  background: linear-gradient(110deg, #ffdbcf 0 18%, #fff 58%);
+}
+
+.influence-card {
+  background: linear-gradient(150deg, #ffdbe9 0 17%, #fff 46%);
+}
+
+.comparison-card {
+  background: linear-gradient(150deg, #dcefff 0 17%, #fff 46%);
+}
+
+.result-hero {
+  border: 1px solid #d2c8f7;
+  background:
+    radial-gradient(circle at 12% 50%, rgba(255, 227, 138, 0.7), transparent 9rem),
+    radial-gradient(circle at 88% 50%, rgba(184, 239, 216, 0.68), transparent 10rem),
+    linear-gradient(100deg, #ded7ff, #ffe2ee 52%, #dff3ff);
+  box-shadow: 0 12px 28px rgba(88, 67, 131, 0.09);
+}
+
+.major-result:nth-child(1) {
+  border-left: 6px solid #7c6cf2;
+  background: linear-gradient(110deg, #e6e0ff, #fff 58%);
+}
+
+.major-result:nth-child(2) {
+  border-left: 6px solid #56ab8b;
+  background: linear-gradient(110deg, #d7f5e9, #fff 58%);
+}
+
+.major-result:nth-child(3) {
+  border-left: 6px solid #ed917c;
+  background: linear-gradient(110deg, #ffe1d7, #fff 58%);
+}
+
+.major-result:nth-child(1) .match-bar i {
+  background: linear-gradient(90deg, #6956df, #a292f4);
+}
+
+.major-result:nth-child(2) .match-bar i {
+  background: linear-gradient(90deg, #429477, #7fc9ae);
+}
+
+.major-result:nth-child(3) .match-bar i {
+  background: linear-gradient(90deg, #dd7762, #f3ab98);
+}
+
+.influence-card {
+  border-top: 5px solid #ef8f9b;
+  background: linear-gradient(145deg, #ffe4ef, #fff 38%, #fff5d7);
+}
+
+.comparison-card {
+  border-top: 5px solid #67a9d1;
+  background: linear-gradient(145deg, #e2f3ff, #fff 42%, #f1edff);
+}
+
+.bar-chart > div:nth-child(1) i {
+  background: linear-gradient(#7765e3, #c8beff);
+}
+
+.bar-chart > div:nth-child(2) i {
+  background: linear-gradient(#4ca486, #b8efd8);
+}
+
+.bar-chart > div:nth-child(3) i {
+  background: linear-gradient(#e98470, #ffc7b2);
+}
+
+@media (max-width: 460px) {
+.uni-rank {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+.result-hero h1 {
+    font-size: 22px;
+  }
+}
+
+.result-hero {
+  background: linear-gradient(100deg, transparent, rgba(220, 214, 250, 0.42), transparent);
+  border-radius: 20px;
+  margin-bottom: 20px;
+  padding-top: 26px;
+}
+
+.major-result:nth-child(1).selected {
+  background: linear-gradient(100deg, #fff, #ece7ff);
+  border-color: #9e8fe2;
+}
+
+.major-result:nth-child(2).selected {
+  background: linear-gradient(100deg, #fff, #e5f7f0);
+  border-color: #8fcbb6;
+}
+
+.major-result:nth-child(3).selected {
+  background: linear-gradient(100deg, #fff, #fff0ea);
+  border-color: #efae9d;
+}

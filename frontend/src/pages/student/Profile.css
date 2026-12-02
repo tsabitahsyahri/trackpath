@@ -1,0 +1,466 @@
+/* Student profile */
+
+.page-grid-profile {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 20px;
+}
+
+.profile-summary {
+  padding: 28px;
+  text-align: center;
+  height: max-content;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 25px;
+  background: linear-gradient(140deg, #f1c8bd, #d9d2f6);
+  display: grid;
+  place-items: center;
+  margin: auto;
+  font: 800 25px "Plus Jakarta Sans";
+  position: relative;
+}
+
+.profile-avatar button {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 29px;
+  height: 29px;
+  border: 3px solid white;
+  background: var(--purple);
+  color: white;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.profile-summary h2 {
+  font-size: 18px;
+  margin: 17px 0 5px;
+}
+
+.profile-summary > p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.profile-facts {
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.profile-facts span,
+.profile-facts strong {
+  display: block;
+}
+
+.profile-facts span {
+  font-size: 9px;
+  color: #96909c;
+  padding: 8px 0;
+}
+
+.profile-facts strong {
+  font-size: 11px;
+  color: var(--ink);
+  margin-top: 3px;
+}
+
+.profile-forms {
+  display: grid;
+  gap: 16px;
+}
+
+.edit-button {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 9px;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.profile-grid {
+  margin-top: 20px;
+}
+
+.save-profile {
+  margin-top: 15px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.chip-list button {
+  border: 1px solid var(--line);
+  background: #faf9f8;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-list button.selected {
+  background: #f0edfc;
+  border-color: #d9d2f4;
+  color: #6255a9;
+}
+
+.activity-tag {
+  background: #f9f7f5;
+  border-radius: 11px;
+  padding: 11px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 9px;
+}
+
+.activity-tag span {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+  margin-top: 3px;
+}
+
+.career-mini {
+  background: #f0edfc;
+  border-radius: 13px;
+  padding: 15px;
+  display: flex;
+  gap: 11px;
+  margin-top: 15px;
+  color: #6d60b8;
+}
+
+.career-mini strong,
+.career-mini span {
+  display: block;
+}
+
+.career-mini span {
+  font-size: 9px;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+.profile-summary {
+    width: 100%;
+  }
+}
+
+.profile-academic-link {
+  margin-top: 16px;
+  font-size: 9px;
+}
+
+.profile-forms .profile-personal-section {
+  background: linear-gradient(145deg, #eeeaff, #fff 44%);
+}
+
+.profile-forms .profile-interest-section {
+  background: linear-gradient(145deg, #ffe5f3, #fff 44%);
+}
+
+.profile-forms .extracurricular-profile-section {
+  background: linear-gradient(145deg, #dff7ed, #fff 40%);
+}
+
+.profile-subgroup {
+  margin-top: 18px;
+}
+
+.profile-subgroup > span {
+  font-size: 9px;
+  font-weight: 800;
+  color: #746d7a;
+}
+
+.add-activity-button {
+  color: #2f755c;
+  background: #d6f5e8;
+}
+
+.activity-category-list {
+  margin-top: 21px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.activity-category-list button {
+  padding: 7px 10px;
+  color: #706a75;
+  font-size: 8px;
+  font-weight: 700;
+  border: 0;
+  border-radius: 99px;
+  background: #f1efed;
+}
+
+.activity-category-list button.active {
+  color: #2d725a;
+  background: #ccefe2;
+}
+
+.activity-editor {
+  margin-top: 15px;
+  padding: 17px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(79, 61, 108, 0.07);
+}
+
+.activity-description,
+.activity-editor-actions {
+  grid-column: 1 / -1;
+}
+
+.activity-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.activity-entry-list {
+  margin-top: 15px;
+  display: grid;
+  gap: 9px;
+}
+
+.activity-entry {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 7px 18px rgba(48, 38, 70, 0.045);
+}
+
+.activity-entry-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: #4d9578;
+  border-radius: 11px;
+  background: #ccefe2;
+}
+
+.activity-entry > div:nth-child(2) > span {
+  color: #448269;
+  font-size: 7px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.activity-entry h4 {
+  margin: 3px 0;
+  font-size: 11px;
+}
+
+.activity-entry p {
+  color: #77717c;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+.activity-entry-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.activity-entry-actions button,
+.achievement-item > button,
+.career-mini button {
+  padding: 6px;
+  color: #6555b5;
+  font-size: 8px;
+  font-weight: 700;
+  border: 0;
+  background: transparent;
+}
+
+.activity-entry-actions button:last-child {
+  color: #b45b69;
+}
+
+.context-note {
+  margin-top: 14px;
+  padding: 10px;
+  display: flex;
+  gap: 7px;
+  color: #706a75;
+  font-size: 8px;
+  line-height: 1.45;
+  border-radius: 10px;
+  background: #fff2cc;
+}
+
+.profile-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  background: linear-gradient(130deg, #fff0c4, #fff 48%, #e8e3ff);
+}
+
+.achievement-item {
+  margin-top: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.achievement-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  color: #a87618;
+  border-radius: 10px;
+  background: #ffe38a;
+}
+
+.achievement-item div {
+  flex: 1;
+}
+
+.achievement-item strong,
+.achievement-item span {
+  display: block;
+}
+
+.achievement-item strong {
+  font-size: 9px;
+}
+
+.achievement-item span {
+  margin-top: 3px;
+  color: #817a85;
+  font-size: 7px;
+}
+
+.profile-save-feedback {
+  margin: 0;
+  padding: 11px;
+  border-radius: 11px;
+  background: #dff6ed;
+}
+
+.academic-activity-summary {
+  margin-top: 17px;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.academic-activity-summary > div {
+  min-width: 190px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.academic-activity-summary span,
+.academic-activity-summary strong,
+.academic-activity-summary small {
+  display: block;
+}
+
+.academic-activity-summary span {
+  color: #4b8c72;
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.academic-activity-summary strong {
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+.academic-activity-summary small {
+  margin-top: 4px;
+  color: #77717c;
+  font-size: 7px;
+}
+
+.academic-activity-summary .btn {
+  margin-left: auto;
+  align-self: center;
+  font-size: 9px;
+}
+
+.profile-summary {
+  backdrop-filter: blur(15px);
+}
+
+.page-grid-profile .profile-summary {
+  overflow: hidden;
+  border-color: #c9bff6;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(255, 227, 138, 0.8), transparent 7rem),
+    linear-gradient(150deg, #d9d1ff, #f5e8ff 54%, #ffdcd1);
+  box-shadow: 0 18px 42px rgba(93, 72, 139, 0.15);
+}
+
+.profile-avatar {
+  border: 5px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(145deg, #ffbbaa, #a99bf4);
+  box-shadow: 0 13px 28px rgba(87, 65, 128, 0.18);
+}
+
+.profile-facts {
+  border-top-color: rgba(102, 82, 151, 0.18);
+}
+
+.profile-forms .form-card:nth-child(1) {
+  border-top: 5px solid #7c6cf2;
+  background: linear-gradient(145deg, #f0ecff, #fff 42%);
+}
+
+.profile-forms .form-card:nth-child(2) {
+  border-top: 5px solid #ef8f9b;
+  background: linear-gradient(145deg, #ffe7f5, #fff 42%);
+}
+
+.profile-forms .form-card:nth-child(3) {
+  border-top: 5px solid #5eaf91;
+  background: linear-gradient(145deg, #dff7ee, #fff 44%, #fff5d7);
+}
+
+.activity-tag:first-of-type {
+  background: #e5e0ff;
+}
+
+.activity-tag:last-of-type {
+  background: #ffe5dc;
+}
+
+.career-mini {
+  background: linear-gradient(135deg, #dcd5ff, #dff5ff);
+}

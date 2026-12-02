@@ -1,0 +1,640 @@
+.welcome-banner {
+  min-height: 214px;
+  background: radial-gradient(circle at 86% 20%, rgba(255, 255, 255, 0.75), transparent 10rem),
+    linear-gradient(120deg, #dfd8fc 0%, #f9dcda 58%, #ffedc5 100%);
+  border-radius: 21px;
+  padding: 31px 36px;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(196, 183, 235, 0.65);
+  box-shadow: 0 14px 35px rgba(111, 89, 158, 0.1);
+}
+
+.welcome-banner h1 {
+  font-size: 30px;
+  margin: 8px 0;
+  color: #2b2340;
+}
+
+.welcome-banner p {
+  color: #6e6878;
+  font-size: 13px;
+  margin-bottom: 20px;
+  max-width: 610px;
+}
+
+.banner-art {
+  width: 280px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #6e61bb;
+}
+
+.book-shape {
+  width: 105px;
+  height: 82px;
+  background: white;
+  border-radius: 12px;
+  transform: rotate(-7deg);
+  box-shadow: 0 14px 30px #7468ad30;
+  padding: 15px;
+  z-index: 2;
+}
+
+.book-shape span {
+  display: block;
+  height: 5px;
+  background: #dcd6fa;
+  margin: 7px;
+  border-radius: 4px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #bcb2ea;
+  border-radius: 50%;
+}
+
+.banner-art > svg {
+  position: absolute;
+  right: 28px;
+  top: 25px;
+}
+
+.welcome-school {
+  display: block;
+  width: max-content;
+  margin: -9px 0 17px;
+  padding: 6px 9px;
+  color: #504666;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.welcome-banner .eyebrow {
+  color: #624fb4;
+}
+
+.orbit-a {
+  width: 132px;
+  height: 82px;
+  left: 8px;
+  top: 36px;
+  transform: rotate(-20deg);
+}
+
+.orbit-b {
+  width: 85px;
+  height: 140px;
+  left: 34px;
+  top: 5px;
+  transform: rotate(32deg);
+}
+
+/* === STATISTIK === */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 19px 0;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid rgba(255, 255, 255, 0.78) !important;
+  border-radius: 16px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  box-shadow: 0 12px 28px rgba(62, 48, 94, 0.09);
+  backdrop-filter: blur(15px);
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 7px 17px rgba(65, 49, 101, 0.12);
+}
+
+.stat-card span,
+.stat-card strong,
+.stat-card small {
+  display: block;
+}
+
+.stat-card span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.stat-card strong {
+  font: 800 21px "Plus Jakarta Sans";
+  margin: 2px 0;
+}
+
+.stat-card small {
+  font-size: 9px;
+  color: #7e7987;
+}
+
+.stat-card:nth-child(1) {
+  background: linear-gradient(135deg, #fff 50%, #eeeafd);
+  border-color: #ddd6f6;
+}
+
+.stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #fff 50%, #ffebe4);
+  border-color: #f4d9d1;
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #fff 50%, #e4f6ef);
+  border-color: #d0eade;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  right: -30px;
+  top: -31px;
+  opacity: 0.75;
+}
+
+.stat-card:nth-child(1)::after {
+  background: #b7aaf0;
+}
+
+.stat-card:nth-child(2)::after {
+  background: #f3aa98;
+}
+
+.stat-card:nth-child(3)::after {
+  background: #8dcdb6;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 30px rgba(59, 50, 80, 0.09);
+}
+
+/* === AKADEMIK === */
+
+.chart-summary {
+  display: flex;
+  align-items: end;
+  gap: 9px;
+  margin: 22px 0 0;
+}
+
+.chart-summary strong {
+  font: 800 28px "Plus Jakarta Sans";
+}
+
+.chart-summary span {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.chart-summary b {
+  font-size: 9px;
+  color: #438b72;
+  background: #e5f5ef;
+  padding: 5px 7px;
+  border-radius: 12px;
+  margin: 0 0 3px auto;
+}
+
+.chart-area {
+  height: 205px;
+  display: flex;
+  margin-top: 6px;
+}
+
+.chart-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 8px;
+  color: #a9a4ad;
+  padding: 1px 8px 21px 0;
+}
+
+.chart-plot {
+  flex: 1;
+  position: relative;
+}
+
+.chart-plot > i {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #eeeaf0;
+}
+
+.chart-plot svg {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  z-index: 2;
+}
+
+/* === STUDI & KAMPUS === */
+
+.major-feature {
+  background: linear-gradient(135deg, #e8e2fc, #fff0e8);
+  border-radius: 15px;
+  padding: 16px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.major-feature > div:nth-child(2) {
+  flex: 1;
+}
+
+.major-feature > div:nth-child(2) > span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #796bc3;
+}
+
+.major-feature h3 {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.major-feature p {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+
+.score-ring {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--purple) 0% 92%,
+    #e7e1f7 92% 100%
+  );
+  filter: drop-shadow(0 5px 9px rgba(107, 89, 194, 0.14));
+}
+
+.score-ring::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: #f8f6ff;
+}
+
+.score-ring .score-ring-value {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: #6254ae;
+}
+
+.score-ring .score-ring-value small {
+  font-size: 11px;
+  margin-left: 1px;
+  letter-spacing: 0;
+}
+
+.campus-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeaf0;
+}
+
+.campus-logo {
+  width: 44px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 9px;
+}
+
+.campus-row strong,
+.campus-row span {
+  display: block;
+}
+
+.campus-row strong {
+  font-size: 11px;
+}
+
+.campus-row span {
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.campus-row b {
+  font-size: 10px;
+  color: #5f54a3;
+  background: #f0edfa;
+  border-radius: 15px;
+  padding: 5px 7px;
+}
+
+.study-campus-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.study-campus-heading strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.study-campus-heading button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.campus-row:nth-child(2) .campus-logo {
+  background: #ffe59e;
+}
+
+.campus-row:nth-child(3) .campus-logo {
+  background: #cce8ff;
+}
+
+.campus-row:nth-child(4) .campus-logo {
+  background: #ded6ff;
+}
+
+/* === KARIER === */
+
+.skill-preview {
+  background: linear-gradient(180deg, #fffaf0, #fff 32%);
+  border-color: #eed993;
+  border-top: 4px solid #e5b947;
+}
+
+.career-compact {
+  padding: 24px;
+}
+
+.career-mini-overview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+
+.career-readiness-score {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: #eee8ff;
+  color: #6e58c4;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.career-readiness-description strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.career-readiness-description p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.career-skill-section > strong {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.career-skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.career-skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* === LAYOUT === */
+
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.dashboard-main-grid .dashboard-left,
+.dashboard-main-grid .dashboard-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* === LAINNYA === */
+
+.stat-icon.purple {
+  background: #ece8fc;
+  color: #6d60bd;
+}
+
+.stat-icon.peach {
+  background: #ffebe5;
+  color: #ca7661;
+}
+
+.stat-icon.mint {
+  background: #e7f7f1;
+  color: #488f78;
+}
+
+.stat-icon.yellow {
+  background: #fff2d2;
+  color: #b28528;
+}
+
+.chart-x {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: #9b96a0;
+}
+
+.campus-logo.c0 {
+  background: #fff0c9;
+}
+
+.campus-logo.c1 {
+  background: #e3edf8;
+}
+
+.campus-logo.c2 {
+  background: #e9e4fa;
+}
+
+.performance-card {
+  background: linear-gradient(180deg, #fbfaff, #fff 32%);
+  border-color: #d3caf8;
+  border-top: 4px solid #8b7bdc;
+  padding: 24px;
+}
+
+.prediction-card {
+  background: linear-gradient(180deg, #fff8f5, #fff 32%);
+  border-color: #f4cfc4;
+  border-top: 4px solid #ed9d88;
+  padding: 24px;
+}
+
+.score-ring,
+.big-ring {
+  filter: drop-shadow(0 5px 9px rgba(107, 89, 194, 0.14));
+}
+
+.career-skill-badge.purple {
+  background: #eae3ff;
+  color: #6d52c2;
+}
+
+.career-skill-badge.mint {
+  background: #dff6e9;
+  color: #278459;
+}
+
+.career-skill-badge.peach {
+  background: #fff0db;
+  color: #a36b25;
+}
+
+.dashboard-left .performance-card,
+.dashboard-right .prediction-card,
+.dashboard-right .career-compact {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width: 1250px) {
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 1050px) {
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .banner-art {
+    display: none;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .welcome-banner {
+    padding: 24px;
+  }
+
+  .welcome-banner h1 {
+    font-size: 24px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 13px;
+  }
+
+  .stat-card strong {
+    font-size: 17px;
+  }
+
+}
+
+@media (max-width: 460px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner h1 {
+    font-size: 21px;
+  }
+
+}

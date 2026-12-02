@@ -1,0 +1,38 @@
+/* Design tokens */
+
+:root {
+  --cream: #f8f5f1;
+  --ink: #29243e;
+  --purple: #8475d6;
+  --lavender: #dcd6fa;
+  --peach: #ffd8cc;
+  --mint: #d5f0e6;
+  --yellow: #ffe3a3;
+  --muted: #787386;
+  --line: #ebe7e2;
+  --white: #fff;
+  --shadow: 0 12px 35px rgba(57, 48, 82, 0.07);
+}
+
+:root {
+  --ai-blue: #5fa8ff;
+  --ai-mint: #63e6be;
+  --ai-lavender: #b7a6ff;
+  --ai-peach: #ffc8b8;
+  --ai-yellow: #ffe38a;
+  --ai-pink: #f6b7d8;
+  --ai-coral: #ff9e9e;
+  --ai-ink: #1f1b2d;
+  --ai-neutral: #f7f4ef;
+}
+
+:root {
+  --purple: #7968d3;
+  --lavender: #d9d1fb;
+  --peach: #ffcfc1;
+  --mint: #ccefe2;
+  --yellow: #ffdfa0;
+  --coral: #ed907b;
+  --green: #5fa98f;
+  --sky: #72a8cc;
+}
