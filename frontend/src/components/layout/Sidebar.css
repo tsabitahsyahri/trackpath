@@ -1,0 +1,127 @@
+.sidebar {
+  width: 258px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 12px;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(
+    180deg,
+    rgba(239, 235, 253, 0.7),
+    transparent 190px
+  ), #fff;
+  box-shadow: 12px 0 40px rgba(55, 43, 88, 0.06);
+  backdrop-filter: blur(22px);
+}
+
+.sidebar-head {
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sidebar nav button,
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #726d7d;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar nav button {
+  min-height: 48px;
+  padding: 12px 14px;
+  flex-shrink: 0;
+  position: relative;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.sidebar nav button:hover {
+  background: #f2effd;
+  color: #6555ba;
+  transform: translateX(2px);
+}
+
+.sidebar nav button.active {
+  color: #5948ac;
+  background: linear-gradient(90deg, #e6e0fb, #f1edff);
+  box-shadow: inset 0 0 0 1px rgba(121, 104, 211, 0.1);
+}
+
+.sidebar nav button.active i {
+  display: none;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  flex-shrink: 0;
+  padding-top: 20px;
+}
+
+.logout {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.logout:hover {
+  background: #ffe9e9;
+  color: #bd5b65;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 224px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 270px;
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: #29243e66;
+  }
+}

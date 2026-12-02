@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+@import "tailwindcss";
+
+@import "./styles/variables.css";
+@import "./styles/global.css";
+@import "./components/ui/Shared.css";
+@import "./components/layout/Sidebar.css";
+@import "./components/layout/Shell.css";
+@import "./pages/auth/LandingPage.css";
+@import "./pages/auth/LoginPage.css";
+@import "./pages/student/Dashboard.css";
+@import "./pages/student/Profile.css";
+@import "./pages/student/Academic.css";
+@import "./pages/student/MajorPrediction.css";
+@import "./pages/student/University.css";
+@import "./pages/student/Career.css";
+@import "./pages/student/Skills.css";
+@import "./pages/counselor/Counselor.css";

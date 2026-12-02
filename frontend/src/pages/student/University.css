@@ -1,0 +1,689 @@
+/* University recommendations */
+
+.filter-card {
+  padding: 17px;
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 12px;
+}
+
+.filter-card label {
+  display: grid;
+  gap: 5px;
+}
+
+.filter-card select {
+  padding: 10px;
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 2px 14px;
+}
+
+.list-heading h2 {
+  font-size: 17px;
+}
+
+.list-heading p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.list-heading .btn {
+  padding: 9px 12px;
+  font-size: 10px;
+}
+
+.university-list {
+  display: grid;
+  gap: 12px;
+}
+
+.university-card {
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 32px 52px minmax(0, 1fr) auto 120px;
+  align-items: center;
+  gap: 15px;
+}
+
+.uni-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.uni-logo.yellow {
+  background: #fff0ca;
+  color: #9f7628;
+}
+
+.uni-logo.blue {
+  background: #e1ebf7;
+  color: #4f7496;
+}
+
+.uni-logo.purple {
+  background: #e9e4fa;
+  color: #6659ad;
+}
+
+.uni-logo.mint {
+  background: #e2f4ed;
+  color: #498973;
+}
+
+.uni-info > span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8d8793;
+}
+
+.uni-info h3 {
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+.uni-info p {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.uni-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.uni-tags span {
+  font-size: 8px;
+  background: #f5f3f1;
+  border-radius: 7px;
+  padding: 5px 7px;
+}
+
+.uni-score {
+  text-align: center;
+  padding: 0 20px;
+  border-right: 1px solid var(--line);
+}
+
+.uni-score strong,
+.uni-score span {
+  display: block;
+}
+
+.uni-score strong {
+  font: 800 20px "Plus Jakarta Sans";
+  color: #6558ad;
+}
+
+.uni-score span {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.uni-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uni-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 105px;
+  min-height: 38px;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 12px;
+}
+
+.score-badge {
+  background: #efecfa;
+  color: #6558ac;
+  border-radius: 12px;
+  padding: 5px 8px;
+  font-weight: 700;
+}
+
+@media (max-width: 1050px) {
+.filter-card {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1050px) {
+.university-card {
+    grid-template-columns: 28px 48px 1fr auto;
+  }
+}
+
+@media (max-width: 1050px) {
+.uni-actions {
+    grid-column: 3/5;
+    display: flex;
+  }
+}
+
+@media (max-width: 760px) {
+.filter-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+.university-card {
+    grid-template-columns: 30px 48px 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+.uni-score {
+    grid-column: 2/3;
+    border: 0;
+    padding: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px) {
+.uni-actions {
+    grid-column: 3/4;
+  }
+}
+
+@media (max-width: 760px) {
+.list-heading {
+    align-items: end;
+  }
+}
+
+.university-list-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.alumni-note {
+  display: block;
+  margin-top: 7px;
+  color: #807a84;
+  font-size: 7px;
+}
+
+.university-preview {
+  background: linear-gradient(150deg, #d8f6ea 0 18%, #fff 48%);
+}
+
+.filter-card {
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  background:
+    radial-gradient(circle at 93% 5%, rgba(255, 227, 138, 0.74), transparent 8rem),
+    rgba(218, 210, 255, 0.75);
+  box-shadow: 0 16px 36px rgba(51, 39, 80, 0.1);
+  backdrop-filter: blur(18px);
+}
+
+.university-card {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 32px rgba(53, 40, 84, 0.08);
+}
+
+.university-card:nth-child(odd) {
+  transform: rotate(-0.12deg);
+}
+
+.university-card:nth-child(even) {
+  transform: rotate(0.12deg);
+}
+
+.university-preview {
+  background: linear-gradient(145deg, #ddf6ed 0%, #fff 60%, #f2fff9 100%);
+  border-color: #bfe4d6;
+}
+
+.filter-card {
+  border: 2px solid #d5ccf4;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(255, 227, 138, 0.72), transparent 9rem),
+    linear-gradient(105deg, #ded8ff, #ffe9e1 49%, #dff5ed);
+}
+
+.filter-card select,
+.filter-card .search-large {
+  border-color: rgba(130, 111, 198, 0.27);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.university-card:nth-child(4n + 1) {
+  background: linear-gradient(105deg, #fff0bb, #fff 38%);
+}
+
+.university-card:nth-child(4n + 2) {
+  background: linear-gradient(105deg, #ddecff, #fff 38%);
+}
+
+.university-card:nth-child(4n + 3) {
+  background: linear-gradient(105deg, #e6e0ff, #fff 38%);
+}
+
+.university-card:nth-child(4n + 4) {
+  background: linear-gradient(105deg, #d8f4e9, #fff 38%);
+}
+
+.uni-tags span:first-child {
+  color: #5648aa;
+  background: #e8e3ff;
+}
+
+.uni-tags span:last-child {
+  color: #317a61;
+  background: #dff5ec;
+}
+
+.score-badge {
+  background: linear-gradient(100deg, #ded7ff, #f2e9ff);
+}
+
+@media (max-width: 460px) {
+.university-card {
+    grid-template-columns: 30px 44px 1fr;
+    padding: 14px 12px;
+    gap: 9px;
+  }
+}
+
+@media (max-width: 460px) {
+.uni-logo {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 460px) {
+.uni-actions {
+    grid-column: 2/4;
+  }
+}
+
+.university-preview {
+  border-top: 4px solid #68ae95;
+  background: linear-gradient(180deg, #f7fdfb, #fff 32%);
+}
+
+.filter-card {
+  background: linear-gradient(100deg, #f2eefe, #fff 45%, #eef9f5);
+  border-color: #ded8ec;
+}
+
+.university-card:nth-child(4n + 1) {
+  border-left: 4px solid #e9bd4e;
+}
+
+.university-card:nth-child(4n + 2) {
+  border-left: 4px solid #72a8cc;
+}
+
+.university-card:nth-child(4n + 3) {
+  border-left: 4px solid #8877d8;
+}
+
+.university-card:nth-child(4n + 4) {
+  border-left: 4px solid #67ae95;
+}
+
+
+/* ========================================
+   UNIVERSITY DETAIL MODAL
+   ======================================== */
+.university-detail-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #f3f0fa;
+  color: #655b82;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.university-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 8px 36px 24px 0;
+}
+
+.university-detail-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.university-detail-identity .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  color: #7968d3;
+}
+
+.university-detail-identity h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.university-detail-identity p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.university-detail-major {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f0ecff;
+  color: #6655b7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.university-detail-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-top: 26px;
+}
+
+.university-detail-score strong {
+  font-size: 25px;
+  color: #7968d3;
+  line-height: 1;
+}
+
+.university-detail-score span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.university-detail-section {
+  padding: 22px 0;
+  border-top: 1px solid #eeeaf3;
+}
+
+.university-detail-section h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.university-detail-intro {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Recommendation reasons */
+
+.university-detail-reasons {
+  display: grid;
+  gap: 12px;
+}
+
+.university-detail-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #ede8f7;
+  border-radius: 13px;
+  background: #faf9fe;
+}
+
+.university-detail-reason-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #eee9ff;
+  color: #7968d3;
+}
+
+.university-detail-reason strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.university-detail-reason p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #706a7e;
+}
+
+.university-detail-reason small {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: #9a8c70;
+}
+
+/* Admission pathways */
+
+.university-pathway-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.university-pathway-item {
+  padding: 15px;
+  border: 1px solid #e9e4f5;
+  border-radius: 13px;
+  background: #f8f6ff;
+}
+
+.university-pathway-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.university-pathway-heading strong {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.university-pathway-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff0d7;
+  color: #a36b25;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.university-pathway-item p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Next steps */
+
+.university-next-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f4f0ff;
+  color: #6655b7;
+}
+
+.university-next-step svg {
+  flex-shrink: 0;
+}
+
+.university-next-step p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #635c78;
+}
+
+/* Modal footer */
+
+.university-detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeaf3;
+}
+
+.university-detail-footer p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.university-official-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: #7968d3;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.university-official-link:hover {
+  background: #6655bd;
+  color: #fff;
+}
+
+
+/* ========================================
+   UNIVERSITY DETAIL POPUP LAYOUT
+   ======================================== */
+
+.university-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgba(35, 29, 52, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.university-detail-dialog {
+  position: relative;
+  box-sizing: border-box;
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #e9e3f4;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 24px 70px rgba(38, 27, 68, 0.22);
+  text-align: left;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 760px) {
+  .university-detail-overlay {
+    padding: 12px;
+  }
+
+  .university-detail-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .university-detail-header {
+    flex-wrap: wrap;
+  }
+
+  .university-detail-score {
+    margin-top: 0;
+  }
+
+  .university-pathway-list {
+    grid-template-columns: 1fr;
+  }
+
+  .university-detail-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .university-official-link {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .university-detail-overlay {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,151 @@
+/* Reusable UI helpers */
+
+.muted {
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #796bc3;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 20px "Plus Jakarta Sans";
+  letter-spacing: -0.5px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: var(--purple);
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+  box-shadow: 0 7px 16px #8475d64a;
+}
+
+.logo-mark span {
+  width: 11px;
+  height: 11px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.icon-btn {
+  border: 0;
+  background: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #5c566d;
+  position: relative;
+}
+
+.icon-btn i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ef8d77;
+  border: 2px solid white;
+  border-radius: 50%;
+  top: 8px;
+  right: 8px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 19px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(63, 52, 112, 0.15);
+}
+
+.btn.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #e4e0e8;
+}
+
+.btn.wide {
+  width: 100%;
+}
+
+.modal .btn {
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+.mobile-logo {
+    margin-bottom: 30px;
+  }
+}
+
+.btn {
+  border-radius: 14px;
+}
+
+.btn.primary {
+  background: linear-gradient(110deg, #6451df, #7c6cf2 52%, #9a7cf2);
+  box-shadow: 0 10px 24px rgba(94, 76, 201, 0.25);
+}
+
+.btn.primary:hover {
+  box-shadow: 0 14px 28px rgba(94, 76, 201, 0.34);
+}
+
+.eyebrow {
+  color: #6551ce;
+}
+
+.btn.secondary {
+  border-color: #d7cef1;
+  background: linear-gradient(135deg, #fff, #f2eeff);
+}
+
+.btn.secondary:hover {
+  border-color: #9d90e6;
+  color: #5947b1;
+}
+
+@media (max-width: 460px) {
+.page-actions .btn {
+    flex: 1;
+    font-size: 10px;
+  }
+}
+
+.logo-mark {
+  background: linear-gradient(145deg, #8d7be3, #6655bb);
+  box-shadow: 0 8px 20px rgba(105, 88, 191, 0.35);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #8978df, #6d5ac5);
+  box-shadow: 0 7px 17px rgba(107, 89, 194, 0.2);
+}
+
+.btn.primary:hover {
+  box-shadow: 0 10px 23px rgba(107, 89, 194, 0.3);
+}

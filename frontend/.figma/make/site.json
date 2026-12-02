@@ -1,0 +1,10 @@
+{
+  "description": "Helps Indonesian high school students explore suitable university majors, compare university recommendations, and identify career skill gaps, with counselor tools to monitor student progress.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
