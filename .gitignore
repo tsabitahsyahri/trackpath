@@ -22,3 +22,7 @@ ml/models/*
 !ml/models/.gitkeep
 *.pkl
 *.joblib
+
+# Model rilis untuk deploy (sengaja di-commit; hasil python -m ml.train yang dikunci versinya)
+!backend/model_release/
+!backend/model_release/*

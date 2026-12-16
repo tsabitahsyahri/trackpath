@@ -1,0 +1,1594 @@
+{
+ "model_version": "p1-xgb-synth-20261214-seed42",
+ "provenance": "SYNTHETIC",
+ "classes": [
+  "TEK",
+  "KOM",
+  "SNS",
+  "KES",
+  "AGR",
+  "EKB",
+  "HSK",
+  "PSP",
+  "HBS"
+ ],
+ "class_names": [
+  "Teknik dan Rekayasa",
+  "Komputer dan Informatika",
+  "Sains Murni dan Matematika",
+  "Kesehatan dan Kedokteran",
+  "Pertanian, Kehutanan, Perikanan, Veteriner",
+  "Ekonomi, Bisnis, dan Manajemen",
+  "Hukum, Sosial-Politik, dan Komunikasi",
+  "Psikologi dan Pendidikan",
+  "Humaniora, Bahasa, Seni, dan Desain"
+ ],
+ "feature_names": [
+  "MAT_mean",
+  "MAT_slope",
+  "MAT_last",
+  "BIND_mean",
+  "BIND_slope",
+  "BIND_last",
+  "BING_mean",
+  "BING_slope",
+  "BING_last",
+  "FIS_mean",
+  "FIS_slope",
+  "FIS_last",
+  "KIM_mean",
+  "KIM_slope",
+  "KIM_last",
+  "BIO_mean",
+  "BIO_slope",
+  "BIO_last",
+  "INF_mean",
+  "INF_slope",
+  "INF_last",
+  "MATL_mean",
+  "MATL_slope",
+  "MATL_last",
+  "EKO_mean",
+  "EKO_slope",
+  "EKO_last",
+  "GEO_mean",
+  "GEO_slope",
+  "GEO_last",
+  "SOS_mean",
+  "SOS_slope",
+  "SOS_last",
+  "ANT_mean",
+  "ANT_slope",
+  "ANT_last",
+  "overall_mean",
+  "overall_slope",
+  "overall_std",
+  "taken_mipa",
+  "taken_ips",
+  "extracurricular_score",
+  "interest_0",
+  "interest_1",
+  "interest_2",
+  "interest_3",
+  "interest_4",
+  "interest_5"
+ ],
+ "temperature": 1.029181439520437,
+ "metrics": {
+  "top1": 0.5188888888888888,
+  "top3": 0.8444444444444444,
+  "n_test": 900
+ },
+ "ceiling_top1": 0.7000000000001361,
+ "ceiling_top3": 0.9184345699552369,
+ "n_students": 6000,
+ "n_alumni": 6000,
+ "bands": {
+  "thresholds": {
+   "sangat": 0.5,
+   "cocok": 0.25,
+   "cukup": 0.1,
+   "kurang": 0.03
+  },
+  "margin_sangat": 0.15,
+  "near_tie": 0.05
+ },
+ "programs": {
+  "UNAIR|Kedokteran|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Kedokteran",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UNAIR|Kedokteran Gigi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Kedokteran Gigi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UNAIR|Farmasi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Farmasi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UNAIR|Keperawatan|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Keperawatan",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UNAIR|Kesehatan Masyarakat|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Kesehatan Masyarakat",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UNAIR|Gizi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Gizi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UNAIR|Kedokteran Hewan|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Kedokteran Hewan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Surabaya"
+  },
+  "UNAIR|Akuakultur|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Akuakultur",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Surabaya"
+  },
+  "UNAIR|Akuntansi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Akuntansi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "UNAIR|Manajemen|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Manajemen",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "UNAIR|Ilmu Ekonomi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Ilmu Ekonomi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "UNAIR|Ilmu Hukum|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Ilmu Hukum",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNAIR|Ilmu Komunikasi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Ilmu Komunikasi",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNAIR|Psikologi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Psikologi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNAIR|Bahasa dan Sastra Inggris|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Bahasa dan Sastra Inggris",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Surabaya"
+  },
+  "UNAIR|Ilmu Sejarah|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Ilmu Sejarah",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Surabaya"
+  },
+  "UNAIR|Matematika|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Matematika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Surabaya"
+  },
+  "UNAIR|Biologi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Biologi",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Surabaya"
+  },
+  "UNAIR|Statistika|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Statistika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Surabaya"
+  },
+  "UNAIR|Sistem Informasi|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Sistem Informasi",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Surabaya"
+  },
+  "UNAIR|Teknologi Sains Data|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Teknologi Sains Data",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Surabaya"
+  },
+  "UNAIR|Teknik Industri|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Teknik Industri",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "UNAIR|Teknik Elektro|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Teknik Elektro",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "UNAIR|Teknik Robotika dan Kecerdasan Buatan|S1": {
+   "university_abbr": "UNAIR",
+   "university": "Universitas Airlangga",
+   "program": "Teknik Robotika dan Kecerdasan Buatan",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Teknik Sipil|D4": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknik Sipil",
+   "degree": "D4",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Teknik Informatika|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknik Informatika",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Surabaya"
+  },
+  "ITS|Teknik Industri|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknik Industri",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Statistika Bisnis|D4": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Statistika Bisnis",
+   "degree": "D4",
+   "cluster": "SNS",
+   "city": "Surabaya"
+  },
+  "ITS|Teknologi Rekayasa Kimia Industri|D4": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknologi Rekayasa Kimia Industri",
+   "degree": "D4",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Manajemen Bisnis|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Manajemen Bisnis",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "ITS|Bisnis Digital|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Bisnis Digital",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "ITS|Rekayasa Kecerdasan Artifisial|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Rekayasa Kecerdasan Artifisial",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Surabaya"
+  },
+  "ITS|Kedokteran|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Kedokteran",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "ITS|Rekayasa Keselamatan Proses|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Rekayasa Keselamatan Proses",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Teknik Mesin|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknik Mesin",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Teknik Elektro|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknik Elektro",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Sistem Informasi|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Sistem Informasi",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Surabaya"
+  },
+  "ITS|Teknik Sipil|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Teknik Sipil",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "ITS|Studi Pembangunan|S1": {
+   "university_abbr": "ITS",
+   "university": "Institut Teknologi Sepuluh Nopember",
+   "program": "Studi Pembangunan",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UB|Teknik Elektro|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Teknik Elektro",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Malang"
+  },
+  "UB|Teknik Mesin|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Teknik Mesin",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Malang"
+  },
+  "UB|Teknik Sipil|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Teknik Sipil",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Malang"
+  },
+  "UB|Arsitektur|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Arsitektur",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Malang"
+  },
+  "UB|Teknik Informatika|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Teknik Informatika",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Malang"
+  },
+  "UB|Sistem Informasi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Sistem Informasi",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Malang"
+  },
+  "UB|Sains Data|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Sains Data",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Malang"
+  },
+  "UB|Matematika|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Matematika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Malang"
+  },
+  "UB|Kimia|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Kimia",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Malang"
+  },
+  "UB|Statistika|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Statistika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Malang"
+  },
+  "UB|Kedokteran|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Kedokteran",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Malang"
+  },
+  "UB|Farmasi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Farmasi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Malang"
+  },
+  "UB|Pendidikan Dokter Gigi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Pendidikan Dokter Gigi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Malang"
+  },
+  "UB|Ilmu Keperawatan|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Ilmu Keperawatan",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Malang"
+  },
+  "UB|Agroekoteknologi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Agroekoteknologi",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Malang"
+  },
+  "UB|Peternakan|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Peternakan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Malang"
+  },
+  "UB|Pendidikan Dokter Hewan|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Pendidikan Dokter Hewan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Malang"
+  },
+  "UB|Budidaya Perairan|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Budidaya Perairan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Malang"
+  },
+  "UB|Akuntansi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Akuntansi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Malang"
+  },
+  "UB|Manajemen|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Manajemen",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Malang"
+  },
+  "UB|Ilmu Hukum|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Ilmu Hukum",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Malang"
+  },
+  "UB|Ilmu Komunikasi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Ilmu Komunikasi",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Malang"
+  },
+  "UB|Psikologi|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Psikologi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Malang"
+  },
+  "UB|Sastra Inggris|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Sastra Inggris",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Malang"
+  },
+  "UB|Seni Rupa Murni|S1": {
+   "university_abbr": "UB",
+   "university": "Universitas Brawijaya",
+   "program": "Seni Rupa Murni",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Malang"
+  },
+  "UNESA|Psikologi|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Psikologi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan Guru Sekolah Dasar|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan Guru Sekolah Dasar",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Bimbingan Konseling|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Bimbingan Konseling",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Teknologi Pendidikan|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Teknologi Pendidikan",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Manajemen Pendidikan|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Manajemen Pendidikan",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan Luar Biasa|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan Luar Biasa",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan Luar Sekolah|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan Luar Sekolah",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|PG PAUD|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "PG PAUD",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan IPS|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan IPS",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Sosiologi|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Sosiologi",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNESA|Ilmu Administrasi Negara|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Ilmu Administrasi Negara",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNESA|Ilmu Politik|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Ilmu Politik",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNESA|Ilmu Komunikasi|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Ilmu Komunikasi",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan Geografi|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan Geografi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan Sejarah|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan Sejarah",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Pendidikan Pancasila dan Kewarganegaraan|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Pendidikan Pancasila dan Kewarganegaraan",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Surabaya"
+  },
+  "UNESA|Hubungan Internasional|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Hubungan Internasional",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNESA|Sains Informasi Geografi|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Sains Informasi Geografi",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Surabaya"
+  },
+  "UNESA|Akuntansi (Kampus 5 Magetan)|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Akuntansi (Kampus 5 Magetan)",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "UNESA|Manajemen (Kampus 5 Magetan)|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Manajemen (Kampus 5 Magetan)",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Surabaya"
+  },
+  "UNESA|Ilmu Hukum (Kampus 5 Magetan)|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Ilmu Hukum (Kampus 5 Magetan)",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Surabaya"
+  },
+  "UNESA|Teknik Sipil|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Teknik Sipil",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Surabaya"
+  },
+  "UNESA|Teknik Informatika|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Teknik Informatika",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Surabaya"
+  },
+  "UNESA|Gizi|S1": {
+   "university_abbr": "UNESA",
+   "university": "Universitas Negeri Surabaya",
+   "program": "Gizi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Surabaya"
+  },
+  "UI|Pendidikan Dokter|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Pendidikan Dokter",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Depok"
+  },
+  "UI|Ilmu Keperawatan|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Keperawatan",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Depok"
+  },
+  "UI|Farmasi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Farmasi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Depok"
+  },
+  "UI|Ilmu Kesehatan Masyarakat|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Kesehatan Masyarakat",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Depok"
+  },
+  "UI|Teknik Industri|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Teknik Industri",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Depok"
+  },
+  "UI|Teknik Sipil|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Teknik Sipil",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Depok"
+  },
+  "UI|Teknik Mesin|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Teknik Mesin",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Depok"
+  },
+  "UI|Teknik Elektro|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Teknik Elektro",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Depok"
+  },
+  "UI|Arsitektur|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Arsitektur",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Depok"
+  },
+  "UI|Ilmu Komputer|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Komputer",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Depok"
+  },
+  "UI|Sistem Informasi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Sistem Informasi",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Depok"
+  },
+  "UI|Teknik Komputer|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Teknik Komputer",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Depok"
+  },
+  "UI|Matematika|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Matematika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Depok"
+  },
+  "UI|Fisika|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Fisika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Depok"
+  },
+  "UI|Kimia|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Kimia",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Depok"
+  },
+  "UI|Biologi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Biologi",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Depok"
+  },
+  "UI|Manajemen|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Manajemen",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Depok"
+  },
+  "UI|Akuntansi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Akuntansi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Depok"
+  },
+  "UI|Ilmu Ekonomi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Ekonomi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Depok"
+  },
+  "UI|Ilmu Hukum|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Hukum",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Depok"
+  },
+  "UI|Ilmu Komunikasi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Komunikasi",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Depok"
+  },
+  "UI|Hubungan Internasional|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Hubungan Internasional",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Depok"
+  },
+  "UI|Ilmu Psikologi|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Psikologi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Depok"
+  },
+  "UI|Sastra Inggris|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Sastra Inggris",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Depok"
+  },
+  "UI|Ilmu Sejarah|S1": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Ilmu Sejarah",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Depok"
+  },
+  "UI|Produksi Media|D4": {
+   "university_abbr": "UI",
+   "university": "Universitas Indonesia",
+   "program": "Produksi Media",
+   "degree": "D4",
+   "cluster": "HSK",
+   "city": "Depok"
+  },
+  "ITB|Arsitektur (SAPPK)|S1": {
+   "university_abbr": "ITB",
+   "university": "Institut Teknologi Bandung",
+   "program": "Arsitektur (SAPPK)",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Bandung"
+  },
+  "ITB|Perencanaan Wilayah dan Kota (SAPPK)|S1": {
+   "university_abbr": "ITB",
+   "university": "Institut Teknologi Bandung",
+   "program": "Perencanaan Wilayah dan Kota (SAPPK)",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Bandung"
+  },
+  "UGM|Kedokteran|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Kedokteran",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Yogyakarta"
+  },
+  "UGM|Kedokteran Gigi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Kedokteran Gigi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Yogyakarta"
+  },
+  "UGM|Ilmu Keperawatan|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Ilmu Keperawatan",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Yogyakarta"
+  },
+  "UGM|Farmasi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Farmasi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Yogyakarta"
+  },
+  "UGM|Kedokteran Hewan|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Kedokteran Hewan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Yogyakarta"
+  },
+  "UGM|Kehutanan|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Kehutanan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Yogyakarta"
+  },
+  "UGM|Agronomi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Agronomi",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Yogyakarta"
+  },
+  "UGM|Teknik Mesin|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Teknik Mesin",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Yogyakarta"
+  },
+  "UGM|Teknik Sipil|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Teknik Sipil",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Yogyakarta"
+  },
+  "UGM|Teknik Industri|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Teknik Industri",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Yogyakarta"
+  },
+  "UGM|Arsitektur|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Arsitektur",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Yogyakarta"
+  },
+  "UGM|Ilmu Komputer|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Ilmu Komputer",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Yogyakarta"
+  },
+  "UGM|Teknologi Informasi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Teknologi Informasi",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Yogyakarta"
+  },
+  "UGM|Matematika|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Matematika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Yogyakarta"
+  },
+  "UGM|Fisika|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Fisika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Yogyakarta"
+  },
+  "UGM|Kimia|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Kimia",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Yogyakarta"
+  },
+  "UGM|Biologi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Biologi",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Yogyakarta"
+  },
+  "UGM|Statistika|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Statistika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Yogyakarta"
+  },
+  "UGM|Manajemen|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Manajemen",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Yogyakarta"
+  },
+  "UGM|Akuntansi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Akuntansi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Yogyakarta"
+  },
+  "UGM|Ilmu Ekonomi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Ilmu Ekonomi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Yogyakarta"
+  },
+  "UGM|Hukum|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Hukum",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Yogyakarta"
+  },
+  "UGM|Ilmu Komunikasi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Ilmu Komunikasi",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Yogyakarta"
+  },
+  "UGM|Psikologi|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Psikologi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Yogyakarta"
+  },
+  "UGM|Sastra Inggris|S1": {
+   "university_abbr": "UGM",
+   "university": "Universitas Gadjah Mada",
+   "program": "Sastra Inggris",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Yogyakarta"
+  },
+  "IPB|Agribisnis|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Agribisnis",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Agronomi dan Hortikultura|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Agronomi dan Hortikultura",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Kedokteran Hewan|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Kedokteran Hewan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Manajemen Hutan|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Manajemen Hutan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Ilmu dan Teknologi Kelautan|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Ilmu dan Teknologi Kelautan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Teknologi dan Manajemen Perikanan Budidaya|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Teknologi dan Manajemen Perikanan Budidaya",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Teknologi Pangan|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Teknologi Pangan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Bogor"
+  },
+  "IPB|Teknik Sipil dan Lingkungan|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Teknik Sipil dan Lingkungan",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Bogor"
+  },
+  "IPB|Teknik Pertanian dan Biosistem|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Teknik Pertanian dan Biosistem",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Bogor"
+  },
+  "IPB|Teknik Industri Pertanian|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Teknik Industri Pertanian",
+   "degree": "S1",
+   "cluster": "TEK",
+   "city": "Bogor"
+  },
+  "IPB|Ilmu Komputer|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Ilmu Komputer",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Bogor"
+  },
+  "IPB|Statistika dan Sains Data|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Statistika dan Sains Data",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Bogor"
+  },
+  "IPB|Kecerdasan Artifisial|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Kecerdasan Artifisial",
+   "degree": "S1",
+   "cluster": "KOM",
+   "city": "Bogor"
+  },
+  "IPB|Biologi|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Biologi",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Bogor"
+  },
+  "IPB|Kimia|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Kimia",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Bogor"
+  },
+  "IPB|Matematika|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Matematika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Bogor"
+  },
+  "IPB|Fisika|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Fisika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Bogor"
+  },
+  "IPB|Ilmu Gizi|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Ilmu Gizi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Bogor"
+  },
+  "IPB|Kedokteran|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Kedokteran",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Bogor"
+  },
+  "IPB|Manajemen|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Manajemen",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Bogor"
+  },
+  "IPB|Bisnis|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Bisnis",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Bogor"
+  },
+  "IPB|Akuntansi|D4": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Akuntansi",
+   "degree": "D4",
+   "cluster": "EKB",
+   "city": "Bogor"
+  },
+  "IPB|Komunikasi dan Pengembangan Masyarakat|S1": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Komunikasi dan Pengembangan Masyarakat",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Bogor"
+  },
+  "IPB|Komunikasi Digital dan Media|D4": {
+   "university_abbr": "IPB",
+   "university": "IPB University",
+   "program": "Komunikasi Digital dan Media",
+   "degree": "D4",
+   "cluster": "HSK",
+   "city": "Bogor"
+  },
+  "UNDIP|Hukum|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Hukum",
+   "degree": "S1",
+   "cluster": "HSK",
+   "city": "Semarang"
+  },
+  "UNDIP|Psikologi|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Psikologi",
+   "degree": "S1",
+   "cluster": "PSP",
+   "city": "Semarang"
+  },
+  "UNDIP|Manajemen|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Manajemen",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Semarang"
+  },
+  "UNDIP|Akuntansi|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Akuntansi",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Semarang"
+  },
+  "UNDIP|Peternakan|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Peternakan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Semarang"
+  },
+  "UNDIP|Kedokteran|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Kedokteran",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Semarang"
+  },
+  "UNDIP|Keselamatan dan Kesehatan Kerja|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Keselamatan dan Kesehatan Kerja",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Semarang"
+  },
+  "UNDIP|Kedokteran Gigi|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Kedokteran Gigi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Semarang"
+  },
+  "UNDIP|Farmasi|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Farmasi",
+   "degree": "S1",
+   "cluster": "KES",
+   "city": "Semarang"
+  },
+  "UNDIP|Bisnis Digital|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Bisnis Digital",
+   "degree": "S1",
+   "cluster": "EKB",
+   "city": "Semarang"
+  },
+  "UNDIP|Fisika|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Fisika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Semarang"
+  },
+  "UNDIP|Matematika|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Matematika",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Semarang"
+  },
+  "UNDIP|Kimia|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Kimia",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Semarang"
+  },
+  "UNDIP|Biologi|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Biologi",
+   "degree": "S1",
+   "cluster": "SNS",
+   "city": "Semarang"
+  },
+  "UNDIP|Perikanan Tangkap|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Perikanan Tangkap",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Semarang"
+  },
+  "UNDIP|Manajemen Sumberdaya Perairan|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Manajemen Sumberdaya Perairan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Semarang"
+  },
+  "UNDIP|Teknologi Hasil Perikanan|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Teknologi Hasil Perikanan",
+   "degree": "S1",
+   "cluster": "AGR",
+   "city": "Semarang"
+  },
+  "UNDIP|Sejarah|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Sejarah",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Semarang"
+  },
+  "UNDIP|Sastra Indonesia|S1": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Sastra Indonesia",
+   "degree": "S1",
+   "cluster": "HBS",
+   "city": "Semarang"
+  },
+  "UNDIP|Akuntansi Perpajakan|D4": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Akuntansi Perpajakan",
+   "degree": "D4",
+   "cluster": "EKB",
+   "city": "Semarang"
+  },
+  "UNDIP|Teknik Infrastruktur Sipil dan Perancangan Arsitektur|D4": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Teknik Infrastruktur Sipil dan Perancangan Arsitektur",
+   "degree": "D4",
+   "cluster": "TEK",
+   "city": "Semarang"
+  },
+  "UNDIP|Informasi dan Humas|D4": {
+   "university_abbr": "UNDIP",
+   "university": "Universitas Diponegoro",
+   "program": "Informasi dan Humas",
+   "degree": "D4",
+   "cluster": "HSK",
+   "city": "Semarang"
+  }
+ }
+}
