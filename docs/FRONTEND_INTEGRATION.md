@@ -39,3 +39,10 @@ Klien siap pakai ada di `frontend/src/lib/api.ts`: `getSupabase()`, `predictStud
 
 ## Akun demo
 `siswa01` sampai `siswa28@demo.example.com`, `bk01@demo.example.com` (sekolah A), `bk02@demo.example.com` (sekolah B). Kata sandi dari Ega.
+
+## Mode live vs demo (frontend)
+- **Live** (default bila `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` terisi): login memakai Supabase Auth; peran dan status diambil dari tabel `profiles`/`counselors`. Halaman siswa yang sudah live: Beranda, Data Akademik (nilai rapor per semester), Prediksi Program Studi, Rekomendasi Kampus, Target Karier, Analisis Skill Gap.
+- **Demo** (`VITE_DEMO_MODE=true` atau env Supabase kosong): perilaku prototipe lama dengan data simulasi.
+- Belum live: Profil dan aktivitas siswa, seluruh halaman Guru BK, pendaftaran akun.
+- Kode: `src/lib/session.tsx` (sesi), `src/lib/useAsync.ts`, `src/pages/student/live/*`.
+
