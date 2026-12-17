@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "rewrites": [{ "source": "/:path*", "destination": "/api/index?path=:path*" }],
   "functions": {
     "api/index.py": {
       "excludeFiles": "{frontend,database,docs,deployment,.github,backend/tests,ml/datasets,ml/seed,ml/reference}/**"
