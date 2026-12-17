@@ -67,7 +67,7 @@ export default function AcademicLive({ navigate }: { navigate: (p: AppPage) => v
 
   return (
     <>
-      <section className="card">
+      <section className="card form-card" style={{ padding: 24 }}>
         <CardHead title="Nilai Rapor" subtitle="Isi nilai tiap mata pelajaran per semester (0-100). Mata pelajaran yang tidak kamu ambil boleh dikosongkan." />
         <div className="tabs">
           {[1, 2, 3, 4, 5].map((s) => (
@@ -76,12 +76,12 @@ export default function AcademicLive({ navigate }: { navigate: (p: AppPage) => v
             </button>
           ))}
         </div>
-        <div className="assessment-slider-grid">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 14, margin: "16px 0" }}>
           {load.data.subjects.map((sub) => (
-            <label key={sub.id}>
+            <label className="field" key={sub.id}>
               <span>{sub.name}</span>
               <input
-                type="number" inputMode="decimal" min={0} max={100}
+                type="number" inputMode="decimal" min={0} max={100} step="0.1" placeholder="0-100"
                 value={vals[`${sem}:${sub.id}`] ?? ""}
                 onChange={(e) => setVals({ ...vals, [`${sem}:${sub.id}`]: e.target.value })}
               />
