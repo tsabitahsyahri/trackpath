@@ -1,9 +1,17 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import RegistrationFlow from "./components/RegistrationFlow";
 import Shell from "./components/layout/Shell";
 import { Icon, Logo } from "./components/ui/Shared";
 import CardHead from "./components/ui/CardHead";
 import type { Role, AppPage } from "./types/navigation";
+import { isLive } from "./lib/mode";
+import { SessionProvider, useSession } from "./lib/session";
+import DashboardLive from "./pages/student/live/DashboardLive";
+import AcademicLive from "./pages/student/live/AcademicLive";
+import MajorPredictionLive from "./pages/student/live/MajorPredictionLive";
+import UniversityLive from "./pages/student/live/UniversityLive";
+import CareerLive from "./pages/student/live/CareerLive";
+import SkillsLive from "./pages/student/live/SkillsLive";
 import type { Activity } from "./types/student";
 import Dashboard from "./pages/student/Dashboard";
 import Profile from "./pages/student/Profile";
@@ -54,13 +62,13 @@ function Field({
   );
 }
 
-function PasswordField({ label, placeholder }: { label: string; placeholder: string }) {
+function PasswordField({ label, placeholder, name }: { label: string; placeholder: string; name?: string }) {
   const [visible, setVisible] = useState(false);
   return (
     <label className="field password-field">
       <span>{label}</span>
       <div>
-        <input type={visible ? "text" : "password"} placeholder={placeholder} required />
+        <input type={visible ? "text" : "password"} name={name} placeholder={placeholder} autoComplete={name === "password" ? "current-password" : undefined} required />
         <button
           type="button"
           onClick={() => setVisible(!visible)}
@@ -380,19 +388,33 @@ function AuthLayout({
   page,
   setPage,
   onLogin,
+  notice,
 }: {
   page: AuthPage;
   setPage: (page: AuthPage) => void;
   onLogin: (role: Role) => void;
+  notice?: string | null;
 }) {
+  const { signIn } = useSession();
   const [identity, setIdentity] = useState("");
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const [googleOpen, setGoogleOpen] = useState(false);
   const studentRegistration = page === "register-student";
   const counselorRequest = page === "request-counselor";
   const isFormPage = studentRegistration || counselorRequest;
 
-  const handleLogin = (event: FormEvent) => {
+  const handleLogin = async (event: FormEvent) => {
     event.preventDefault();
+    if (isLive) {
+      const password = String(new FormData(event.currentTarget as HTMLFormElement).get("password") ?? "");
+      setBusy(true);
+      setLoginError(null);
+      const err = await signIn(identity, password);
+      setBusy(false);
+      if (err) setLoginError(err);
+      return;
+    }
     const account = identity.trim().toLowerCase();
     if (account.includes("pending") || account.includes("menunggu")) {
       setPage("pending");
@@ -408,6 +430,18 @@ function AuthLayout({
       onLogin("student");
     }
   };
+
+  if (isLive && (page === "choose-role" || page === "register-student" || page === "request-counselor")) {
+    return (
+      <main className="auth-status-page">
+        <section className="status-card">
+          <h1>Pendaftaran belum tersedia</h1>
+          <p>Pendaftaran akun baru belum tersambung ke server pada versi ini. Gunakan akun yang sudah disediakan tim.</p>
+          <button className="btn primary" onClick={() => setPage("login")}>Ke halaman masuk</button>
+        </section>
+      </main>
+    );
+  }
 
   if (page === "choose-role" || page === "register-student" || page === "request-counselor") {
     return (
@@ -593,6 +627,10 @@ function AuthLayout({
               ? handleLogin
               : (event) => {
                   event.preventDefault();
+                  if (isLive) {
+                    window.alert("Pendaftaran akun belum tersedia di versi ini. Gunakan akun yang sudah disediakan tim.");
+                    return;
+                  }
                   setPage(studentRegistration ? "login" : "counselor-submitted");
                 }
           }
@@ -631,8 +669,13 @@ function AuthLayout({
               <PasswordField
                 label="Kata Sandi"
                 placeholder="Masukkan kata sandi"
+                name="password"
               />
             </div>
+
+            {(loginError || notice) && (
+              <p className="muted" role="alert" style={{ color: "#b3261e" }}>{loginError ?? notice}</p>
+            )}
 
             <div className="auth-forgot-row">
               <button
@@ -648,22 +691,26 @@ function AuthLayout({
               </button>
             </div>
 
-            <button className="btn primary wide" type="submit">
-              Masuk
+            <button className="btn primary wide" type="submit" disabled={busy}>
+              {busy ? "Memproses..." : "Masuk"}
             </button>
 
-            <div className="divider auth-divider">
-              <span>atau</span>
-            </div>
+            {!isLive && (
+              <>
+                <div className="divider auth-divider">
+                  <span>atau</span>
+                </div>
 
-            <button
-              type="button"
-              className="btn google-login wide"
-              onClick={() => setGoogleOpen(true)}
-            >
-              <span className="google-mark">G</span>
-              Lanjutkan dengan Google
-            </button>
+                <button
+                  type="button"
+                  className="btn google-login wide"
+                  onClick={() => setGoogleOpen(true)}
+                >
+                  <span className="google-mark">G</span>
+                  Lanjutkan dengan Google
+                </button>
+              </>
+            )}
 
             <p className="auth-signup-link">
               Belum punya akun?{" "}
@@ -1008,7 +1055,8 @@ function CounselorAcademicEdit({
   );
 }
 
-export default function App() {
+function AppInner() {
+  const { state: session, signOut, dismissBlocked } = useSession();
   const [auth, setAuth] = useState<AuthPage>("landing");
   const [role, setRole] = useState<Role | null>(null);
   const [page, setPage] = useState<AppPage>("dashboard");
@@ -1034,6 +1082,12 @@ export default function App() {
   const [selectedStudentId, setSelectedStudentId] = useState(3);
   const [selectedProgramName, setSelectedProgramName] = useState("Sistem Informasi");
   const [needsRecalculation, setNeedsRecalculation] = useState(false);
+  const liveRole: Role | null =
+    isLive && session.status === "ready" && session.profile.role !== "admin" ? session.profile.role : null;
+  useEffect(() => {
+    if (liveRole) setPage(liveRole === "student" ? "dashboard" : "counselor-dashboard");
+  }, [liveRole]);
+  const activeRole = isLive ? liveRole : role;
   const login = (r: Role) => {
     setRole(r);
     setPage(r === "student" ? "dashboard" : "counselor-dashboard");
@@ -1042,27 +1096,42 @@ export default function App() {
     setPage(p);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  if (!role) {
-    if (auth === "landing") return <LandingPage setPage={setAuth} />;
-    return <AuthLayout page={auth} setPage={setAuth} onLogin={login} />;
+  if (isLive && session.status === "loading") {
+    return <div role="status" style={{ padding: 32 }}>Memuat...</div>;
+  }
+  if (!activeRole) {
+    const blocked = isLive && session.status === "blocked" ? session : null;
+    const setAuthPage = (p: AuthPage) => {
+      dismissBlocked();
+      setAuth(p);
+    };
+    if (blocked?.reason === "pending" || blocked?.reason === "rejected") {
+      return <AuthLayout page={blocked.reason} setPage={setAuthPage} onLogin={login} />;
+    }
+    if (auth === "landing") return <LandingPage setPage={setAuthPage} />;
+    return <AuthLayout page={blocked ? "login" : auth} setPage={setAuthPage} onLogin={login} notice={blocked?.message} />;
   }
   return (
     <Shell
-      role={role}
+      role={activeRole}
       page={page}
       navigate={navigate}
       logout={() => {
+        void signOut();
         setRole(null);
         setAuth("landing");
       }}
     >
-      {page === "dashboard" && (
+      {page === "dashboard" && (isLive ? (
+        <DashboardLive navigate={navigate} />
+      ) : (
         <Dashboard navigate={navigate} dataComplete={grades.flat().every(Number.isFinite)} />
-      )}
+      ))}
       {page === "profile" && (
         <Profile activities={activities} setActivities={setActivities} navigate={navigate} />
       )}
-      {page === "academic" && (
+      {page === "academic" && isLive && <AcademicLive navigate={navigate} />}
+      {page === "academic" && !isLive && (
         <Academic
           navigate={navigate}
           grades={grades}
@@ -1071,10 +1140,10 @@ export default function App() {
           setActivities={setActivities}
         />
       )}
-      {page === "major" && <MajorPrediction navigate={navigate} />}
-      {page === "university" && <University />}
-      {page === "career" && <Career navigate={navigate} />}
-      {page === "skills" && <Skills />}
+      {page === "major" && (isLive ? <MajorPredictionLive navigate={navigate} /> : <MajorPrediction navigate={navigate} />)}
+      {page === "university" && (isLive ? <UniversityLive /> : <University />)}
+      {page === "career" && (isLive ? <CareerLive navigate={navigate} /> : <Career navigate={navigate} />)}
+      {page === "skills" && (isLive ? <SkillsLive navigate={navigate} /> : <Skills />)}
       {page === "counselor-dashboard" && (
         <CounselorDashboard navigate={navigate} onSelectStudent={setSelectedStudentId} />
       )}
@@ -1105,5 +1174,13 @@ export default function App() {
         />
       )}
     </Shell>
+  );
+}
+
+export default function App() {
+  return (
+    <SessionProvider>
+      <AppInner />
+    </SessionProvider>
   );
 }
