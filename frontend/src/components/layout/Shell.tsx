@@ -24,6 +24,7 @@ type ShellProps = {
     page: AppPage;
     navigate: (page: AppPage) => void;
     logout: () => void;
+    userInitials?: string;
     children: ReactNode;
 };
 
@@ -32,6 +33,7 @@ export default function Shell({
     page,
     navigate,
     logout,
+    userInitials,
     children,
     }: ShellProps) {
     const [open, setOpen] = useState(false);
@@ -100,7 +102,7 @@ export default function Shell({
                     aria-label="Buka Profil Saya"
                     title="Profil Saya"
                 >
-                    AN
+                    {userInitials ?? "AN"}
                 </button>
                 ) : (
                 <button
@@ -110,7 +112,7 @@ export default function Shell({
                     aria-label="Buka Profil Guru BK"
                     title="Profil Guru BK"
                 >
-                    RS
+                    {userInitials ?? "RS"}
                 </button>
                 )}
             </div>

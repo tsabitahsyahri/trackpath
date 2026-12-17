@@ -5,6 +5,7 @@ import { Icon, Logo } from "./components/ui/Shared";
 import CardHead from "./components/ui/CardHead";
 import type { Role, AppPage } from "./types/navigation";
 import { isLive } from "./lib/mode";
+import { initials } from "./lib/counselor";
 import { SessionProvider, useSession } from "./lib/session";
 import DashboardLive from "./pages/student/live/DashboardLive";
 import AcademicLive from "./pages/student/live/AcademicLive";
@@ -12,6 +13,11 @@ import MajorPredictionLive from "./pages/student/live/MajorPredictionLive";
 import UniversityLive from "./pages/student/live/UniversityLive";
 import CareerLive from "./pages/student/live/CareerLive";
 import SkillsLive from "./pages/student/live/SkillsLive";
+import ProfileLive from "./pages/student/live/ProfileLive";
+import CounselorDashboardLive from "./pages/counselor/live/CounselorDashboardLive";
+import StudentMonitoringLive from "./pages/counselor/live/StudentMonitoringLive";
+import CounselorStudentDetailLive from "./pages/counselor/live/CounselorStudentDetailLive";
+import CounselorProfileLive from "./pages/counselor/live/CounselorProfileLive";
 import type { Activity } from "./types/student";
 import Dashboard from "./pages/student/Dashboard";
 import Profile from "./pages/student/Profile";
@@ -1080,6 +1086,7 @@ function AppInner() {
     },
   ]);
   const [selectedStudentId, setSelectedStudentId] = useState(3);
+  const [liveStudentId, setLiveStudentId] = useState<string | null>(null);
   const [selectedProgramName, setSelectedProgramName] = useState("Sistem Informasi");
   const [needsRecalculation, setNeedsRecalculation] = useState(false);
   const liveRole: Role | null =
@@ -1114,6 +1121,7 @@ function AppInner() {
   return (
     <Shell
       role={activeRole}
+      userInitials={isLive && session.status === "ready" ? initials(session.profile.full_name) : undefined}
       page={page}
       navigate={navigate}
       logout={() => {
@@ -1127,7 +1135,8 @@ function AppInner() {
       ) : (
         <Dashboard navigate={navigate} dataComplete={grades.flat().every(Number.isFinite)} />
       ))}
-      {page === "profile" && (
+      {page === "profile" && isLive && <ProfileLive navigate={navigate} />}
+      {page === "profile" && !isLive && (
         <Profile activities={activities} setActivities={setActivities} navigate={navigate} />
       )}
       {page === "academic" && isLive && <AcademicLive navigate={navigate} />}
@@ -1144,14 +1153,24 @@ function AppInner() {
       {page === "university" && (isLive ? <UniversityLive /> : <University />)}
       {page === "career" && (isLive ? <CareerLive navigate={navigate} /> : <Career navigate={navigate} />)}
       {page === "skills" && (isLive ? <SkillsLive navigate={navigate} /> : <Skills />)}
-      {page === "counselor-dashboard" && (
+      {page === "counselor-dashboard" && isLive && (
+        <CounselorDashboardLive navigate={navigate} onSelectStudent={setLiveStudentId} />
+      )}
+      {page === "monitoring" && isLive && (
+        <StudentMonitoringLive navigate={navigate} onSelectStudent={setLiveStudentId} />
+      )}
+      {page === "counselor-profile" && isLive && <CounselorProfileLive />}
+      {page === "student-detail" && isLive && (
+        <CounselorStudentDetailLive studentId={liveStudentId} navigate={navigate} />
+      )}
+      {page === "counselor-dashboard" && !isLive && (
         <CounselorDashboard navigate={navigate} onSelectStudent={setSelectedStudentId} />
       )}
-      {page === "monitoring" && (
+      {page === "monitoring" && !isLive && (
         <StudentMonitoring navigate={navigate} onSelectStudent={setSelectedStudentId} />
       )}
-      {page === "counselor-profile" && <CounselorProfile />}
-      {page === "student-detail" && (
+      {page === "counselor-profile" && !isLive && <CounselorProfile />}
+      {page === "student-detail" && !isLive && (
         <CounselorStudentDetail
           studentId={selectedStudentId}
           navigate={navigate}
