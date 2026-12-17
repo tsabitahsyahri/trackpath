@@ -101,6 +101,16 @@ python -m ml.train && python -m pytest backend/tests -q
 
 Model dan data **sintetis**. Hasil pelatihan tidak boleh dianggap performa pada siswa nyata.
 
+## Alamat demo (Vercel)
+
+| Bagian | Alamat |
+|---|---|
+| Frontend | https://trackpath-mu.vercel.app |
+| Status koneksi | https://trackpath-mu.vercel.app/status |
+| Backend (API) | https://trackpath-api.vercel.app (dokumentasi: `/docs`) |
+
+Panduan deploy: `docs/DEPLOY.md`. Panduan integrasi frontend: `docs/FRONTEND_INTEGRATION.md`.
+
 ## Integrasi (kontrak API)
 
 | Endpoint | Fungsi |
