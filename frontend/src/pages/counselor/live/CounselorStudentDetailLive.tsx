@@ -13,6 +13,9 @@ export default function CounselorStudentDetailLive({ studentId, navigate }: { st
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [sem, setSem] = useState(1);
+  const [edits, setEdits] = useState<Record<string, string>>({});
+  const [gradeMsg, setGradeMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const base = useAsync(async () => {
     if (!studentId) throw new Error("Pilih siswa dari direktori.");
@@ -32,8 +35,8 @@ export default function CounselorStudentDetailLive({ studentId, navigate }: { st
   }, [studentId]);
 
   const careerId = base.data?.student?.career_target_id ?? null;
-  const pred = useAsync(async () => (studentId && base.data ? predictStudyProgram(studentId) : null), [studentId, base.data?.name]);
-  const uni = useAsync(async () => (studentId && base.data ? recommendUniversities(studentId) : null), [studentId, base.data?.name]);
+  const pred = useAsync(async () => (studentId && base.data ? predictStudyProgram(studentId) : null), [studentId, base.data?.name, base.data?.grades.map((g) => g.score).join(",")]);
+  const uni = useAsync(async () => (studentId && base.data ? recommendUniversities(studentId) : null), [studentId, base.data?.name, base.data?.grades.map((g) => g.score).join(",")]);
   const gap = useAsync(async () => (studentId && careerId ? analyzeSkillGap(studentId, careerId) : null), [studentId, careerId]);
 
   if (base.loading) return <Loading />;
@@ -49,6 +52,30 @@ export default function CounselorStudentDetailLive({ studentId, navigate }: { st
     return { name: s.name, score: sc.length ? Math.round((sc.reduce((a, b) => a + b, 0) / sc.length) * 10) / 10 : null };
   }).filter((x) => x.score !== null) as { name: string; score: number }[];
   const status = dataStatus({ semesters_filled: sems });
+
+  async function saveGrades() {
+    if (!studentId) return;
+    setGradeMsg(null);
+    const changes: { semester: number; subject_id: number; score: number }[] = [];
+    for (const [key, raw] of Object.entries(edits)) {
+      const [semester, subject_id] = key.split(":").map(Number);
+      const score = Number(raw);
+      const old = d.grades.find((g) => g.semester === semester && g.subject_id === subject_id);
+      if (!old || raw.trim() === "" || Number(old.score) === score) continue;
+      if (!Number.isFinite(score) || score < 0 || score > 100) { setGradeMsg({ ok: false, text: "Nilai harus berupa angka 0 sampai 100." }); return; }
+      changes.push({ semester, subject_id, score });
+    }
+    if (changes.length === 0) { setGradeMsg({ ok: false, text: "Tidak ada perubahan nilai." }); return; }
+    setSaving(true);
+    try {
+      const sb = getSupabase();
+      for (const c of changes) {
+        const { error } = await sb.from("grades").update({ score: c.score }).eq("student_id", studentId).eq("semester", c.semester).eq("subject_id", c.subject_id);
+        if (error) throw new Error(error.message);
+      }
+      setEdits({}); setGradeMsg({ ok: true, text: `${changes.length} nilai dikoreksi dan tercatat di riwayat perubahan.` }); base.reload();
+    } catch (e) { setGradeMsg({ ok: false, text: describeError(e) }); } finally { setSaving(false); }
+  }
 
   async function saveNote() {
     if (!note.trim() || !studentId) return;
@@ -131,6 +158,30 @@ export default function CounselorStudentDetailLive({ studentId, navigate }: { st
             ))}
             {gap.data && gap.data.unassessed > 0 && <p className="bk-empty-msg">{gap.data.unassessed} keterampilan belum dinilai siswa.</p>}
           </div>
+        </section>
+
+        <section className="bk-card">
+          <div className="bk-card-head"><div><h2>Koreksi Nilai</h2><p>Hanya nilai yang sudah diisi siswa; setiap perubahan tercatat</p></div></div>
+          <div className="tabs">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button key={n} type="button" className={sem === n ? "active" : ""} onClick={() => setSem(n)}>Semester {n}</button>
+            ))}
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 12, margin: "14px 0" }}>
+            {d.subjects.map((s) => {
+              const g = d.grades.find((x) => x.semester === sem && x.subject_id === s.id);
+              return (
+                <label className="field" key={s.id}>
+                  <span>{s.name}</span>
+                  <input type="number" min={0} max={100} step="0.1" disabled={!g} placeholder={g ? "" : "Belum diisi"}
+                    value={edits[`${sem}:${s.id}`] ?? (g ? String(g.score) : "")}
+                    onChange={(e) => setEdits({ ...edits, [`${sem}:${s.id}`]: e.target.value })} />
+                </label>
+              );
+            })}
+          </div>
+          <div className="bk-note-actions"><button type="button" className="bk-primary-btn" disabled={saving} onClick={saveGrades}>{saving ? "Menyimpan..." : "Simpan Koreksi"}</button></div>
+          {gradeMsg && <div className="bk-toast" role="status">{gradeMsg.text}</div>}
         </section>
 
         <section className="bk-card">

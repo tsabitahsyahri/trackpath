@@ -37,7 +37,7 @@ async function computeState(userId: string, email: string): Promise<SessionState
   if (error) return { status: "blocked", reason: "no-profile", message: `Gagal memuat profil: ${error.message}` };
   if (!profile) return { status: "blocked", reason: "no-profile", message: "Profil akun tidak ditemukan. Hubungi admin TrackPath." };
   if (!profile.is_active) return { status: "blocked", reason: "inactive", message: "Akun ini dinonaktifkan." };
-  if (profile.role === "admin") return { status: "blocked", reason: "admin", message: "Akun admin belum didukung di aplikasi ini." };
+  if (profile.role === "admin") return { status: "ready", userId, email, profile: profile as Profile, student: null };
 
   if (profile.role === "counselor") {
     const { data: c } = await sb.from("counselors").select("status").eq("id", userId).maybeSingle();

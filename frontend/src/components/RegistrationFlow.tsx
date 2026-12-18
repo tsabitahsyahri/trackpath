@@ -88,7 +88,7 @@ export default function RegistrationFlow({
                     : /password/i.test(error.message)
                       ? "Kata sandi terlalu lemah. Gunakan kombinasi huruf dan angka."
                       : /rate limit/i.test(error.message)
-                        ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi."
+                        ? "Batas pengiriman email verifikasi tercapai (server membatasi jumlah email per jam). Tunggu sekitar satu jam, atau minta admin mengonfirmasi akunmu."
                         : "Pendaftaran gagal. Periksa data lalu coba lagi.",
             );
             return;
