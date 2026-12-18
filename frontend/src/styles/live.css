@@ -94,3 +94,14 @@
 .live .self-assessment-note button { font-size: 13px; padding: 9px 14px; height: auto; white-space: nowrap; }
 .live .btn { font-size: 14px; }
 .live .influence-card h3, .live .influence-card h2 { font-size: 16px; }
+
+/* Landing mode live: kartu pratinjau tanpa angka contoh disusun dengan flex (bukan posisi absolut) agar tidak terpisah/menumpuk di lebar layar berbeda. */
+@media (min-width: 761px) {
+  .hero-previews.hero-previews-live { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 460px; }
+  .hero-previews-live .preview-card { position: relative; inset: auto; width: min(360px, 100%); }
+  .hero-previews-live .preview-major { align-self: flex-start; margin-left: 4%; transform: rotate(-4deg); }
+  .hero-previews-live .preview-university { align-self: flex-end; margin-right: 2%; transform: rotate(3deg); }
+  .hero-previews-live .preview-skill { align-self: center; transform: rotate(-2deg); }
+  .hero-previews-live .preview-major:hover, .hero-previews-live .preview-university:hover, .hero-previews-live .preview-skill:hover { transform: translateY(-6px); }
+  .hero-previews-live .preview-card > p { font-size: 13px; line-height: 1.5; }
+}
