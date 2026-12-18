@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import "./registration-flow.css";
+import { isLive } from "../lib/mode";
+import { getSupabase } from "../lib/api";
 
 type RegistrationPage =
     | "choose-role"
@@ -44,6 +46,55 @@ export default function RegistrationFlow({
     const [verified, setVerified] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [notice, setNotice] = useState("");
+    const [consent, setConsent] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const [schools, setSchools] = useState<{ id: string; name: string; city: string | null }[]>([]);
+
+    useEffect(() => {
+        if (!isLive) return;
+        getSupabase()
+            .from("schools")
+            .select("id, name, city")
+            .order("name")
+            .then(({ data }) => setSchools((data ?? []) as { id: string; name: string; city: string | null }[]));
+    }, []);
+
+    async function signUp() {
+        setBusy(true);
+        const gradeMap: Record<string, number> = { X: 10, XI: 11, XII: 12 };
+        const meta: Record<string, string> = {
+            role: isCounselor ? "counselor" : "student",
+            full_name: data.name.trim(),
+            school_id: data.school,
+            consent: "true",
+        };
+        if (isCounselor) {
+            if (data.number.trim()) meta.nip_nuptk = data.number.trim();
+        } else {
+            meta.nisn = data.number.trim();
+            meta.class_name = data.className;
+            meta.grade_level = String(gradeMap[data.className] ?? "");
+        }
+        const { error } = await getSupabase().auth.signUp({
+            email: data.email.trim(),
+            password: data.password,
+            options: { data: meta, emailRedirectTo: window.location.origin },
+        });
+        setBusy(false);
+        if (error) {
+            setNotice(
+                /already registered/i.test(error.message)
+                    ? "Email ini sudah terdaftar. Silakan masuk."
+                    : /password/i.test(error.message)
+                      ? "Kata sandi terlalu lemah. Gunakan kombinasi huruf dan angka."
+                      : /rate limit/i.test(error.message)
+                        ? "Terlalu banyak percobaan. Coba lagi beberapa menit lagi."
+                        : "Pendaftaran gagal. Periksa data lalu coba lagi.",
+            );
+            return;
+        }
+        setStep(3);
+    }
 
     useEffect(() => {
     window.scrollTo({
@@ -102,6 +153,15 @@ export default function RegistrationFlow({
             );
             return;
         }
+        }
+
+        if (isLive && step === 2) {
+            if (!consent) {
+                setNotice("Persetujuan penggunaan data diperlukan untuk mendaftar.");
+                return;
+            }
+            void signUp();
+            return;
         }
 
         setStep((current) => current + 1);
@@ -315,17 +375,32 @@ export default function RegistrationFlow({
                             : "Asal Sekolah"}{" "}
                             <b>*</b>
 
+                            {isLive ? (
+                            <select
+                                value={data.school}
+                                onChange={(e) => update("school", e.target.value)}
+                                required
+                            >
+                                <option value="">Pilih sekolah</option>
+                                {schools.map((sc) => (
+                                <option key={sc.id} value={sc.id}>
+                                    {sc.name}{sc.city ? ` (${sc.city})` : ""}
+                                </option>
+                                ))}
+                            </select>
+                            ) : (
                             <input
-                            value={data.school}
-                            onChange={(e) =>
-                                update(
-                                "school",
-                                e.target.value
-                                )
-                            }
-                            placeholder="Masukkan nama sekolah"
-                            required
-                            />
+                                value={data.school}
+                                onChange={(e) =>
+                                    update(
+                                    "school",
+                                    e.target.value
+                                    )
+                                }
+                                placeholder="Masukkan nama sekolah"
+                                required
+                                />
+                            )}
                         </label>
 
                         {!isCounselor && (
@@ -436,6 +511,17 @@ export default function RegistrationFlow({
                             />
                             Tampilkan kata sandi
                         </label>
+
+                        {isLive && (
+                        <label className="tp-reg-toggle">
+                            <input
+                            type="checkbox"
+                            checked={consent}
+                            onChange={(e) => setConsent(e.target.checked)}
+                            />
+                            Saya menyetujui penggunaan data akademik dan profil saya untuk analisis rekomendasi di TrackPath.
+                        </label>
+                        )}
                         </div>
                     )}
 
@@ -451,14 +537,32 @@ export default function RegistrationFlow({
                     <button
                         className="tp-reg-primary"
                         type="submit"
+                        disabled={busy}
                     >
-                        Lanjutkan <span>→</span>
+                        {busy ? "Memproses..." : <>Lanjutkan <span>→</span></>}
                     </button>
                     </form>
                 </>
                 )}
 
-                {step === 3 && (
+                {step === 3 && isLive && (
+                <div className="tp-reg-confirm">
+                    <span className="tp-reg-mail-icon">✉</span>
+                    <h1>Cek Email Kamu</h1>
+                    <p>Kami mengirim tautan verifikasi ke</p>
+                    <strong className="tp-reg-email">{data.email}</strong>
+                    <p>
+                    {isCounselor
+                        ? "Setelah verifikasi, akses Guru BK tetap menunggu persetujuan pengelola sebelum dapat dipakai."
+                        : "Klik tautan di email tersebut, lalu masuk dengan email dan kata sandimu. Periksa folder spam bila belum terlihat."}
+                    </p>
+                    <button type="button" className="tp-reg-primary" onClick={() => setPage("login")}>
+                    Ke Halaman Masuk →
+                    </button>
+                </div>
+                )}
+
+                {step === 3 && !isLive && (
                 <div className="tp-reg-confirm">
                     <span className="tp-reg-mail-icon">
                     ✉

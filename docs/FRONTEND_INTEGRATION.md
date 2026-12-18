@@ -45,6 +45,7 @@ Klien siap pakai ada di `frontend/src/lib/api.ts`: `getSupabase()`, `predictStud
 - **Demo** (`VITE_DEMO_MODE=true` atau env Supabase kosong): perilaku prototipe lama dengan data simulasi.
 - Halaman Guru BK yang live: Dasbor (ringkasan sekolah, distribusi bidang), Direktori Siswa (filter, ekspor CSV), Detail Siswa (nilai, prediksi, program serupa, skill gap, catatan pendampingan), Profil. Data dibatasi RLS ke sekolah yang sama.
 - Profil siswa live: nama, NISN, kelas, dan kegiatan ekstrakurikuler.
-- Belum live: pendaftaran akun, persetujuan Guru BK oleh admin, jadwal konseling, edit nilai oleh Guru BK, halaman detail program.
+- Pendaftaran live: siswa dan Guru BK lewat `supabase.auth.signUp` (metadata sesuai trigger `handle_new_user`, `consent: "true"`). Sekolah dipilih dari tabel `schools`. Konfirmasi email mengikuti pengaturan Supabase Auth; akun Guru BK baru berstatus `pending` sampai disetujui admin (`review_counselor`).
+- Belum live: persetujuan Guru BK oleh admin (lewat SQL/RPC), jadwal konseling, edit nilai oleh Guru BK, halaman detail program.
 - Kode: `src/lib/session.tsx` (sesi), `src/lib/useAsync.ts`, `src/pages/student/live/* dan src/pages/counselor/live/*`.
 

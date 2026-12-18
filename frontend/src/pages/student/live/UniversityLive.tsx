@@ -42,7 +42,7 @@ export default function UniversityLive() {
           <Icon name="search" size={18} />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari program studi atau kampus..." />
         </div>
-        <label className="select-big">
+        <label>
           <span>Kota</span>
           <select value={city} onChange={(e) => setCity(e.target.value)}>
             <option value="">Semua kota</option>
