@@ -18,6 +18,7 @@ import CounselorDashboardLive from "./pages/counselor/live/CounselorDashboardLiv
 import StudentMonitoringLive from "./pages/counselor/live/StudentMonitoringLive";
 import CounselorStudentDetailLive from "./pages/counselor/live/CounselorStudentDetailLive";
 import CounselorProfileLive from "./pages/counselor/live/CounselorProfileLive";
+import AdminLive from "./pages/admin/AdminLive";
 import type { Activity } from "./types/student";
 import Dashboard from "./pages/student/Dashboard";
 import Profile from "./pages/student/Profile";
@@ -140,11 +141,13 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
             </button>
           </div>
           <div className="hero-trust">
-            <div className="trust-avatars">
-              <span>AN</span>
-              <span>BR</span>
-              <span>CM</span>
-            </div>
+            {!isLive && (
+              <div className="trust-avatars">
+                <span>AN</span>
+                <span>BR</span>
+                <span>CM</span>
+              </div>
+            )}
             <p>
               <strong>Eksplorasi lebih terarah</strong>
               Dibuat untuk siswa dan pendamping sekolah
@@ -160,13 +163,19 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
               <span className="preview-label">PREDIKSI AI</span>
             </div>
             <h3>Prediksi Program Studi</h3>
-            <p>Teknologi Informasi</p>
-            <div className="preview-score">
-              <div>
-                <i style={{ width: "92%" }} />
-              </div>
-              <strong>92%</strong>
-            </div>
+            {isLive ? (
+              <p>Bidang studi yang selaras dengan pola nilai rapormu.</p>
+            ) : (
+              <>
+                <p>Teknologi Informasi</p>
+                <div className="preview-score">
+                  <div>
+                    <i style={{ width: "92%" }} />
+                  </div>
+                  <strong>92%</strong>
+                </div>
+              </>
+            )}
           </article>
           <article className="preview-card preview-university">
             <div className="preview-card-head">
@@ -176,20 +185,26 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
               <span className="preview-label">KAMPUS PILIHAN</span>
             </div>
             <h3>Rekomendasi Universitas</h3>
-            <div className="preview-campus">
-              <span>UI</span>
-              <div>
-                <strong>Universitas Indonesia</strong>
-                <small>Depok Â· Kecocokan 90%</small>
-              </div>
-            </div>
-            <div className="preview-campus">
-              <span>ITB</span>
-              <div>
-                <strong>Institut Teknologi Bandung</strong>
-                <small>Bandung Â· Kecocokan 88%</small>
-              </div>
-            </div>
+            {isLive ? (
+              <p>Program studi serupa di perguruan tinggi negeri.</p>
+            ) : (
+              <>
+                <div className="preview-campus">
+                  <span>UI</span>
+                  <div>
+                    <strong>Universitas Indonesia</strong>
+                    <small>Depok Â· Kecocokan 90%</small>
+                  </div>
+                </div>
+                <div className="preview-campus">
+                  <span>ITB</span>
+                  <div>
+                    <strong>Institut Teknologi Bandung</strong>
+                    <small>Bandung Â· Kecocokan 88%</small>
+                  </div>
+                </div>
+              </>
+            )}
           </article>
           <article className="preview-card preview-skill">
             <div className="preview-card-head">
@@ -199,10 +214,14 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
               <span className="preview-label">TARGET KARIER</span>
             </div>
             <h3>Analisis Skill Gap</h3>
-            <div className="preview-readiness">
-              <strong>74%</strong>
-              <span>Kesiapan Data Scientist</span>
-            </div>
+            {isLive ? (
+              <p>Selisih keterampilanmu terhadap target karier pilihanmu.</p>
+            ) : (
+              <div className="preview-readiness">
+                <strong>74%</strong>
+                <span>Kesiapan Data Scientist</span>
+              </div>
+            )}
           </article>
         </div>
       </section>
@@ -384,7 +403,7 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
           <button>Kebijakan Privasi</button>
           <button>Ketentuan Penggunaan</button>
         </div>
-        <span>Â© 2025 TrackPath. Prototipe demonstrasi.</span>
+        <span>{isLive ? "TrackPath. Sistem pendukung keputusan pendidikan." : "Â© 2025 TrackPath. Prototipe demonstrasi."}</span>
       </footer>
     </main>
   );
@@ -1089,6 +1108,9 @@ function AppInner() {
   };
   if (isLive && session.status === "loading") {
     return <div role="status" style={{ padding: 32 }}>Memuat...</div>;
+  }
+  if (isLive && session.status === "ready" && session.profile.role === "admin") {
+    return <AdminLive onLogout={() => { void signOut(); setAuth("landing"); }} />;
   }
   if (!activeRole) {
     const blocked = isLive && session.status === "blocked" ? session : null;

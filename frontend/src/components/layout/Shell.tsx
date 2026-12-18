@@ -77,6 +77,7 @@ export default function Shell({
             </div>
 
             <div className="top-actions">
+                {!isLive && (
                 <div className="header-search">
                 <Icon name="search" size={18} />
                 <input
@@ -85,6 +86,7 @@ export default function Shell({
                     aria-label="Pencarian"
                 />
                 </div>
+                )}
 
                 <button
                 type="button"
@@ -93,7 +95,7 @@ export default function Shell({
                 aria-label="Notifikasi"
                 >
                 <Icon name="bell" size={19} />
-                <i />
+                {!isLive && <i />}
                 </button>
 
                 {role === "student" ? (
