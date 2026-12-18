@@ -19,6 +19,7 @@ import StudentMonitoringLive from "./pages/counselor/live/StudentMonitoringLive"
 import CounselorStudentDetailLive from "./pages/counselor/live/CounselorStudentDetailLive";
 import CounselorProfileLive from "./pages/counselor/live/CounselorProfileLive";
 import AdminLive from "./pages/admin/AdminLive";
+import ResetPasswordLive from "./pages/auth/ResetPasswordLive";
 import type { Activity } from "./types/student";
 import Dashboard from "./pages/student/Dashboard";
 import Profile from "./pages/student/Profile";
@@ -420,7 +421,9 @@ function AuthLayout({
   onLogin: (role: Role) => void;
   notice?: string | null;
 }) {
-  const { signIn } = useSession();
+  const { signIn, requestReset } = useSession();
+  const [forgot, setForgot] = useState(false);
+  const [resetInfo, setResetInfo] = useState<string | null>(null);
   const [identity, setIdentity] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -431,6 +434,16 @@ function AuthLayout({
 
   const handleLogin = async (event: FormEvent) => {
     event.preventDefault();
+    if (isLive && forgot) {
+      setBusy(true);
+      setLoginError(null);
+      setResetInfo(null);
+      const err = await requestReset(identity);
+      setBusy(false);
+      if (err) setLoginError(err);
+      else setResetInfo("Jika email terdaftar, tautan pemulihan sudah dikirim. Periksa kotak masuk dan folder spam.");
+      return;
+    }
     if (isLive) {
       const password = String(new FormData(event.currentTarget as HTMLFormElement).get("password") ?? "");
       setBusy(true);
@@ -657,10 +670,11 @@ function AuthLayout({
               â† Kembali ke Beranda
             </button>
 
-            <h2>Masuk ke TrackPath</h2>
+            <h2>{forgot ? "Pulihkan Kata Sandi" : "Masuk ke TrackPath"}</h2>
             <p className="muted auth-subtitle">
-              Peran dan akses ditentukan berdasarkan status akun
-              yang terverifikasi.
+              {forgot
+                ? "Masukkan email akunmu. Kami akan mengirim tautan untuk membuat kata sandi baru."
+                : "Peran dan akses ditentukan berdasarkan status akun yang terverifikasi."}
             </p>
 
             <div className="form-stack">
@@ -675,33 +689,40 @@ function AuthLayout({
                 />
               </label>
 
+              {!forgot && (
               <PasswordField
                 label="Kata Sandi"
                 placeholder="Masukkan kata sandi"
                 name="password"
               />
+              )}
             </div>
 
             {(loginError || notice) && (
               <p className="muted" role="alert" style={{ color: "#b3261e" }}>{loginError ?? notice}</p>
             )}
+            {resetInfo && <p className="muted" role="status">{resetInfo}</p>}
 
             <div className="auth-forgot-row">
               <button
                 type="button"
                 className="link-btn"
-                onClick={() =>
-                  window.alert(
-                    "Pemulihan kata sandi akan tersedia setelah integrasi backend."
-                  )
-                }
+                onClick={() => {
+                  if (!isLive) {
+                    window.alert("Pemulihan kata sandi tersedia pada mode terhubung.");
+                    return;
+                  }
+                  setForgot(!forgot);
+                  setLoginError(null);
+                  setResetInfo(null);
+                }}
               >
-                Lupa Kata Sandi?
+                {forgot ? "Kembali ke Masuk" : "Lupa Kata Sandi?"}
               </button>
             </div>
 
             <button className="btn primary wide" type="submit" disabled={busy}>
-              {busy ? "Memproses..." : "Masuk"}
+              {busy ? "Memproses..." : forgot ? "Kirim Tautan Pemulihan" : "Masuk"}
             </button>
 
             {!isLive && (
@@ -1106,6 +1127,9 @@ function AppInner() {
     setPage(p);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  if (isLive && session.status === "recovery") {
+    return <ResetPasswordLive />;
+  }
   if (isLive && session.status === "loading") {
     return <div role="status" style={{ padding: 32 }}>Memuat...</div>;
   }

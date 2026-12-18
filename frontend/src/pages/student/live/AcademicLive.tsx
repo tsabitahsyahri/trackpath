@@ -39,22 +39,42 @@ export default function AcademicLive({ navigate }: { navigate: (p: AppPage) => v
 
   async function save() {
     setMsg(null);
-    const rows: { student_id: string; semester: number; subject_id: number; score: number }[] = [];
+    const existing = new Map((load.data?.grades ?? []).map((g) => [`${g.semester}:${g.subject_id}`, Number(g.score)]));
+    const inserts: { student_id: string; semester: number; subject_id: number; score: number }[] = [];
+    const updates: { semester: number; subject_id: number; score: number }[] = [];
+    const deletes: { semester: number; subject_id: number }[] = [];
     for (const [key, raw] of Object.entries(vals)) {
-      if (raw.trim() === "") continue;
+      const [semester, subject_id] = key.split(":").map(Number);
+      const had = existing.has(key);
+      if (raw.trim() === "") {
+        if (had) deletes.push({ semester, subject_id });
+        continue;
+      }
       const score = Number(raw);
       if (!Number.isFinite(score) || score < 0 || score > 100) {
         setMsg({ ok: false, text: "Nilai harus berupa angka 0 sampai 100." });
         return;
       }
-      const [semester, subject_id] = key.split(":").map(Number);
-      rows.push({ student_id: userId, semester, subject_id, score });
+      if (!had) inserts.push({ student_id: userId, semester, subject_id, score });
+      else if (existing.get(key) !== score) updates.push({ semester, subject_id, score });
     }
-    if (rows.length === 0) { setMsg({ ok: false, text: "Belum ada nilai yang diisi." }); return; }
+    if (inserts.length + updates.length + deletes.length === 0) { setMsg({ ok: false, text: "Tidak ada perubahan nilai." }); return; }
     setSaving(true);
     try {
-      const { error } = await getSupabase().from("grades").upsert(rows, { onConflict: "student_id,semester,subject_id" });
-      if (error) throw new Error(error.message);
+      // Tidak memakai upsert: hak akses kolom hanya mengizinkan insert baris baru dan update kolom score.
+      const sb = getSupabase();
+      if (inserts.length) {
+        const { error } = await sb.from("grades").insert(inserts);
+        if (error) throw new Error(error.message);
+      }
+      for (const u of updates) {
+        const { error } = await sb.from("grades").update({ score: u.score }).eq("student_id", userId).eq("semester", u.semester).eq("subject_id", u.subject_id);
+        if (error) throw new Error(error.message);
+      }
+      for (const d of deletes) {
+        const { error } = await sb.from("grades").delete().eq("student_id", userId).eq("semester", d.semester).eq("subject_id", d.subject_id);
+        if (error) throw new Error(error.message);
+      }
       setMsg({ ok: true, text: "Nilai tersimpan." });
       load.reload();
     } catch (e) {

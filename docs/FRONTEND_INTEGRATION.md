@@ -50,4 +50,5 @@ Klien siap pakai ada di `frontend/src/lib/api.ts`: `getSupabase()`, `predictStud
 - Mode live tidak menampilkan data contoh; teks statis hanya berupa penjelasan (deskripsi rumpun, arti pita, tautan situs resmi kampus).
 - Belum ada: jadwal konseling (tidak ada tabelnya), halaman detail program.
 - Kode: `src/lib/session.tsx` (sesi), `src/lib/useAsync.ts`, `src/pages/student/live/* dan src/pages/counselor/live/*`.
-
+- Pemulihan kata sandi: `resetPasswordForEmail` (redirect ke origin aplikasi) lalu layar "Buat Kata Sandi Baru" saat event `PASSWORD_RECOVERY`. Pastikan URL aplikasi ada di Authentication → URL Configuration → Redirect URLs.
+- Nilai rapor disimpan dengan insert/update/delete terpisah (bukan upsert) karena hak kolom `grades` hanya mengizinkan insert baris dan update `score`.
