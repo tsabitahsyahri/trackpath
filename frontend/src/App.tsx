@@ -437,18 +437,6 @@ function AuthLayout({
     }
   };
 
-  if (isLive && (page === "choose-role" || page === "register-student" || page === "request-counselor")) {
-    return (
-      <main className="auth-status-page">
-        <section className="status-card">
-          <h1>Pendaftaran belum tersedia</h1>
-          <p>Pendaftaran akun baru belum tersambung ke server pada versi ini. Gunakan akun yang sudah disediakan tim.</p>
-          <button className="btn primary" onClick={() => setPage("login")}>Ke halaman masuk</button>
-        </section>
-      </main>
-    );
-  }
-
   if (page === "choose-role" || page === "register-student" || page === "request-counselor") {
     return (
       <RegistrationFlow
@@ -633,10 +621,6 @@ function AuthLayout({
               ? handleLogin
               : (event) => {
                   event.preventDefault();
-                  if (isLive) {
-                    window.alert("Pendaftaran akun belum tersedia di versi ini. Gunakan akun yang sudah disediakan tim.");
-                    return;
-                  }
                   setPage(studentRegistration ? "login" : "counselor-submitted");
                 }
           }

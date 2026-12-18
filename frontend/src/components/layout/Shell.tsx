@@ -1,3 +1,5 @@
+import { isLive } from "../../lib/mode";
+import "../../styles/live.css";
 import { useState, type ReactNode } from "react";
 import type { AppPage, Role } from "../../types/navigation";
 import { Icon } from "../ui/Shared";
@@ -118,7 +120,7 @@ export default function Shell({
             </div>
             </header>
 
-            <div className="content">{children}</div>
+            <div className="content"><div className={isLive ? "live" : undefined}>{children}</div></div>
         </section>
 
         {toast && (
