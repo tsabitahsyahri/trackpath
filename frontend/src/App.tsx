@@ -155,7 +155,7 @@ function LandingPage({ setPage }: { setPage: (page: AuthPage) => void }) {
             </p>
           </div>
         </div>
-        <div className="hero-previews" aria-label="Pratinjau fitur TrackPath">
+        <div className={`hero-previews${isLive ? " hero-previews-live" : ""}`} aria-label="Pratinjau fitur TrackPath">
           <article className="preview-card preview-major">
             <div className="preview-card-head">
               <span className="preview-icon purple">
