@@ -14,6 +14,7 @@ export type StudentRow = { class_name: string | null; grade_level: number | null
 export type SessionState =
   | { status: "loading" }
   | { status: "signedOut" }
+  | { status: "recovery" }
   | { status: "blocked"; reason: "pending" | "rejected" | "inactive" | "no-profile" | "admin"; message: string }
   | { status: "ready"; userId: string; email: string; profile: Profile; student: StudentRow | null };
 
@@ -23,6 +24,9 @@ type Ctx = {
   signOut: () => Promise<void>;
   refreshStudent: () => Promise<void>;
   dismissBlocked: () => void;
+  requestReset: (email: string) => Promise<string | null>;
+  setNewPassword: (password: string) => Promise<string | null>;
+  finishRecovery: () => Promise<void>;
 };
 
 const SessionContext = createContext<Ctx | null>(null);
@@ -53,12 +57,19 @@ async function computeState(userId: string, email: string): Promise<SessionState
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>(isLive ? { status: "loading" } : { status: "signedOut" });
   const skipSignedOut = useRef(false);
+  const recovery = useRef(false);
 
   useEffect(() => {
     if (!isLive) return;
     const sb = getSupabase();
     const { data } = sb.auth.onAuthStateChange((event, session) => {
       if (event === "TOKEN_REFRESHED") return;
+      if (event === "PASSWORD_RECOVERY") {
+        recovery.current = true;
+        setState({ status: "recovery" });
+        return;
+      }
+      if (recovery.current && session) return; // tetap di layar atur kata sandi baru
       if (!session) {
         if (skipSignedOut.current) { skipSignedOut.current = false; return; }
         setState({ status: "signedOut" });
@@ -67,6 +78,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // jangan memanggil API Supabase langsung di dalam callback ini (dapat menyebabkan deadlock)
       setTimeout(async () => {
         const next = await computeState(session.user.id, session.user.email ?? "");
+        if (recovery.current) return;
         if (next.status === "blocked") {
           skipSignedOut.current = true;
           await sb.auth.signOut({ scope: "local" });
@@ -85,6 +97,34 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       : /email not confirmed/i.test(error.message)
         ? "Email belum dikonfirmasi."
         : `Gagal masuk: ${error.message}`;
+  }, []);
+
+  const requestReset = useCallback(async (email: string) => {
+    const { error } = await getSupabase().auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
+    if (!error) return null;
+    return /rate limit/i.test(error.message)
+      ? "Batas pengiriman email tercapai (server membatasi jumlah email per jam). Coba lagi sekitar satu jam lagi."
+      : `Gagal mengirim tautan: ${error.message}`;
+  }, []);
+
+  const setNewPassword = useCallback(async (password: string) => {
+    const sb = getSupabase();
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) {
+      return /different from the old/i.test(error.message)
+        ? "Kata sandi baru harus berbeda dari yang lama."
+        : /weak|at least|password/i.test(error.message)
+          ? "Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan huruf dan angka."
+          : `Gagal menyimpan: ${error.message}`;
+    }
+    return null;
+  }, []);
+
+  const finishRecovery = useCallback(async () => {
+    recovery.current = false;
+    skipSignedOut.current = true;
+    await getSupabase().auth.signOut();
+    setState({ status: "signedOut" });
   }, []);
 
   const signOut = useCallback(async () => {
@@ -106,7 +146,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const value = useMemo(() => ({ state, signIn, signOut, refreshStudent, dismissBlocked }), [state, signIn, signOut, refreshStudent, dismissBlocked]);
+  const value = useMemo(() => ({ state, signIn, signOut, refreshStudent, dismissBlocked, requestReset, setNewPassword, finishRecovery }), [state, signIn, signOut, refreshStudent, dismissBlocked, requestReset, setNewPassword, finishRecovery]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 
